@@ -25,7 +25,7 @@ Create a reserved directory only when its first tracked file is needed. The docu
 | infra/ | Deployment definitions under environments/ or shared modules under modules/ |
 | tooling/ | Repository tasks under scripts/ and shared tool settings under config/ |
 | .github/ | Automation under workflows/ and review templates |
-| Root configuration | .gitignore, .editorconfig, .gitattributes, .env.example and the selected workspace manifest and single lockfile. Name additional required files here before adding them. |
+| Root configuration | `.gitignore`, `.editorconfig`, `.gitattributes`, `.env.example`, `package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `turbo.json`, `tsconfig.json`, `eslint.config.mjs`, `prettier.config.mjs`, and `.prettierignore` (see [ADR-0001](docs/decisions/0001-v1-monorepo-toolchain-and-single-origin-runtime.md)). Name additional required files here before adding them. |
 
 No independent frontend/, backend/, client/, server/, shared/, src/ or assets/ at root. Introduce a new root or package only with an amendment to this file. Never track secrets, real environment files, customer submissions, private approval evidence, dependency caches, generated builds, database dumps or CMS uploads.
 
@@ -77,11 +77,11 @@ Use lowercase kebab-case feature IDs. Preserve these IDs even where a URL differ
 
 ### apps/web and apps/admin
 
-- src/routes/ contains only route registration, parameter resolution, guards and composition. An adapter for a framework with file-based routing must be recorded before scaffolding.
-- src/features/{page}/ owns the page entry named page with the selected language extension. Optional children are components/, model/ for state and validation, data/ for client calls and tests/ for local tests. A component used by one feature stays here.
-- src/shell/ contains navigation, layouts and providers specific to one app. src/components/ contains elements reused by several features in the same app. src/assets/ contains that app’s static resources. Keep application-specific dependencies and build configuration at the application root.
-- Never import another feature’s internals. Promote shared logic or UI to the narrowest common owner. A new product is a CMS record using product-detail. It never gets its own feature directory.
-- Public traffic belongs to web. The /admin prefix belongs to admin. Sign-in remains separate from protected routes. Only Administrator and Editor are permitted. Enforce permissions on every protected server request, regardless of hidden UI.
+- `src/routes/` contains only route registration, parameter resolution, guards and composition. Per [ADR-0001](docs/decisions/0001-v1-monorepo-toolchain-and-single-origin-runtime.md), `apps/web/src/app/` is the Next.js App Router file-based routing adapter for the single-origin V1 deployment: `apps/web/src/app/(public)/**` delegates to `apps/web/src/routes/` and `apps/web/src/shell/`, while `apps/web/src/app/admin/**` is the sole permitted V1 mount adapter importing public route/shell entry points from `@tactile/admin`.
+- `src/features/{page}/` owns the page entry named `page` with the selected language extension (`.tsx`). Optional children are `components/`, `model/` for state and validation, `data/` for client calls and `tests/` for local tests. A component used by one feature stays here.
+- `src/shell/` contains navigation, layouts and providers specific to one app. `src/components/` contains elements reused by several features in the same app. `src/assets/` contains that app’s static resources. Keep application-specific dependencies and build configuration at the application root.
+- Never import another feature’s internals. Promote shared logic or UI to the narrowest common owner. A new product is a CMS record using `product-detail`. It never gets its own feature directory.
+- Public traffic belongs to `web`. The `/admin` prefix belongs to `admin`. Sign-in remains separate from protected routes. Only Administrator and Editor are permitted. Enforce permissions on every protected server request, regardless of hidden UI. `apps/web` features/shell/routes must never import from `apps/admin`, and `apps/admin` must never import from `apps/web` (enforced by ESLint).
 
 ### apps/api
 
@@ -98,12 +98,12 @@ Each package exposes a public entry under src/ and keeps local tests in tests/. 
 | apps/web, apps/admin | packages/client, contracts, rendering, ui, tokens |
 | apps/api | packages/contracts and database definitions |
 | packages/rendering | ui, tokens and contracts. Render the same public sections in live pages and private previews using supplied data. |
-| packages/client | contracts. Handle transport and typed failures without embedding secrets. |
+| packages/client | contracts. Handle transport and typed failures without embedding secrets. In V1, provides the shared browser-local demo store (`tactile.demo.v1` + `sessionStorage`) under the same typed contract. |
 | packages/ui | tokens. Shared accessible controls and approved interface assets live here. |
 | packages/tokens | None. Machine-readable values must match docs/design.md. |
 | packages/contracts | None. Shared schemas, validation and transport types exclude credentials and storage internals. |
 
-No app-to-app imports, package-to-app imports, dependency cycles or database access from browser code. Move reusable public section views into rendering when adding preview support. Keep data fetching, admin controls and side effects outside those views.
+No app-to-app imports (other than the V1 single-origin Next.js route mount adapter in `apps/web/src/app/admin/**` governed by [ADR-0001](docs/decisions/0001-v1-monorepo-toolchain-and-single-origin-runtime.md)), package-to-app imports, dependency cycles or database access from browser code. Move reusable public section views into rendering when adding preview support. Keep data fetching, admin controls and side effects outside those views.
 
 ## Example change and review gate
 

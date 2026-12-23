@@ -1,0 +1,96 @@
+/*
+ * Tactile Design System Tokens
+ * Source of truth: docs/design.md (Draft 0.1)
+ * Single theme shared by public website and staff CMS.
+ */
+
+:root {
+  /* Core colour tokens (docs/design.md) */
+  --white: #ffffff;
+  --wash: #f5f6fb;
+  --tint: #e9ecf8;
+  --ink: #17203a;
+  --muted: #48536c;
+  --brand: #676e9b;
+  --action: #414b80;
+  --hover: #303962;
+  --accent: #bd372b;
+  --line: #d9dde9;
+  --control: #737d95;
+  --focus: #244fc4;
+  --success: #146344;
+  --warning: #814a06;
+  --danger: #aa2439;
+
+  /* Typography */
+  --font-display: 'Manrope Variable', 'Manrope', system-ui, Arial, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', system-ui, Arial, sans-serif;
+  --prose-max-width: 68ch;
+
+  /* Spacing scale (px -> rem at 16px root) */
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-6: 1.5rem; /* 24px */
+  --space-8: 2rem; /* 32px */
+  --space-10: 2.5rem; /* 40px */
+  --space-12: 3rem; /* 48px */
+  --space-16: 4rem; /* 64px */
+  --space-22: 5.5rem; /* 88px */
+
+  /* Layout dimensions */
+  --container-public-max: 75rem; /* 1200px */
+  --admin-sidebar-width: 15rem; /* 240px */
+  --admin-form-max: 50rem; /* 800px */
+  --dialog-max: 32.5rem; /* 520px */
+  --masthead-height-desktop: 5.625rem; /* 90px */
+  --masthead-height-compact: 5rem; /* 80px */
+  --target-min: 2.75rem; /* 44px */
+  --control-height: 3rem; /* 48px */
+
+  /* Radii */
+  --radius-control: 0.5rem; /* 8px */
+  --radius-card: 0.75rem; /* 12px */
+
+  /* Focus ring */
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+
+  /* Motion */
+  --duration-color: 140ms;
+  --duration-drawer: 200ms;
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+  /*
+   * shadcn/ui semantic aliases mapped 1:1 to Tactile tokens (ADR-0002).
+   * Prevents introducing a second visual theme.
+   */
+  --background: var(--white);
+  --foreground: var(--ink);
+  --card: var(--white);
+  --card-foreground: var(--ink);
+  --popover: var(--white);
+  --popover-foreground: var(--ink);
+  --primary: var(--action);
+  --primary-foreground: var(--white);
+  --secondary: var(--tint);
+  --secondary-foreground: var(--ink);
+  --muted-surface: var(--wash);
+  --muted-foreground: var(--muted);
+  --accent-surface: var(--tint);
+  --accent-foreground: var(--ink);
+  --destructive: var(--danger);
+  --destructive-foreground: var(--white);
+  --border: var(--line);
+  --input: var(--control);
+  --ring: var(--focus);
+  --radius: var(--radius-control);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-color: 0ms;
+    --duration-drawer: 0ms;
+  }
+}

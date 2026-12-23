@@ -1,0 +1,6 @@
+@import 'tailwindcss';
+@import '@tactile/ui/styles.css';
+
+@source '../../../packages/ui/src';
+@source '../../../packages/rendering/src';
+@source '../../admin/src';
