@@ -1,15 +1,20 @@
 # Tactile monorepo architecture
 
-Version 1.0 · 23 December 2026 · Repository layout contract
+Version 1.1 · 23 December 2026 · Repository layout contract
 
 All public website, staff CMS and server work belongs in this repository. This contract fixes file locations and dependency boundaries. It leaves language, framework, package manager, CMS provider and deployment topology open. Three application directories describe responsibilities and can ship together.
 
+## Release boundary
+
+V1 covers only public design deliverables. The application directories, dependencies, runtime and test locations below are reserved for V2. See [the delivery plan](docs/IMPLEMENTATION_PLAN.md). Any CMS-specific layout change requires a decision record before implementation.
+
 ## Root allowlist
 
-Create a reserved directory only when its first tracked file is needed. The documentation baseline contains README.md, ARCHITECTURE.md and docs/. Git does not preserve empty directories. Do not add empty placeholders or generated exports.
+Create a reserved directory only when its first tracked file is needed. The documentation baseline contains README.md, ARCHITECTURE.md, AGENTS.md and docs/. Git does not preserve empty directories. Do not add empty placeholders or generated exports.
 
 | Root path | Owner and permitted contents |
 | --- | --- |
+| AGENTS.md | Contributor instructions and phase rules |
 | README.md | Entry point and links to the governing documents |
 | ARCHITECTURE.md | Canonical layout, dependency rules and change process |
 | docs/ | Specifications, content references and approved documentation assets |
@@ -28,6 +33,9 @@ No independent frontend/, backend/, client/, server/, shared/, src/ or assets/ a
 
 | Path | Governs |
 | --- | --- |
+| docs/IMPLEMENTATION_PLAN.md | Delivery phases and acceptance gates |
+| docs/TECH_STACK.md, docs/CMS.md | Technology options and CMS decision test |
+| docs/DATABASE.md, docs/API.md, docs/SECURITY.md | Proposed V2 persistence, integration and security contracts |
 | docs/Tactile_Website_Requirements.md | Scope, roles and release acceptance IDs |
 | docs/Tactile_Content_Library.md | Company copy and source guidance. Internal editorial notes are not public website copy. |
 | docs/design.md | Typography, palette, layout, accessibility and component states |

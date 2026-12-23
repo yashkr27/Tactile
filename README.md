@@ -4,6 +4,14 @@ Public website, staff CMS and supporting API for Tactile Software & Solutions Pv
 
 This repository currently contains the documentation baseline. Application code and the build toolchain have yet to be added.
 
+## Current scope
+
+**V1 is public design only.** Start with the [delivery plan](docs/IMPLEMENTATION_PLAN.md) and [contributor instructions](AGENTS.md). The admin CMS, database and live integrations belong to V2. The original [design system](docs/design.md) remains in effect.
+
+## V2 planning documents
+
+[Technology choices](docs/TECH_STACK.md) · [CMS options](docs/CMS.md) · [Persistence](docs/DATABASE.md) · [API contracts](docs/API.md) · [Security and privacy](docs/SECURITY.md)
+
 ## Start here
 
 1. Read [the monorepo architecture](ARCHITECTURE.md) before creating files.

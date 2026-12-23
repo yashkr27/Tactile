@@ -1,5 +1,7 @@
 # Privacy notice
 
+**V1 • Design only.** Illustrate this page and its states with sample content. Simulate actions. Runtime behaviour and functional tests below are V2. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
+
 **Route** `/privacy` · **Access** PublicShell · Published records only  
 **Requirements** N09 E05 · Q01, Q02 · [Master contracts](../../spec.md) · [Design](../../design.md) · [Requirements](../../Tactile_Website_Requirements.md)
 

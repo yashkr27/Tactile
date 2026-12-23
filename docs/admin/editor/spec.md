@@ -1,5 +1,7 @@
 # Content editor
 
+**V2 only.** This CMS page is excluded from V1 design and implementation. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
+
 **Route** `/admin/content/{id}` · **Access** AdminShell · Administrator and Editor  
 **Requirements** A04 A05 A07 A08 C02–C05 · Q01, Q02 · [Master contracts](../../spec.md) · [Design](../../design.md) · [Requirements](../../Tactile_Website_Requirements.md)
 

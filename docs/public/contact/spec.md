@@ -1,5 +1,7 @@
 # Contact and quotes
 
+**V1 • Design only.** Illustrate this page and its states with sample content. Simulate actions. Runtime behaviour and functional tests below are V2. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
+
 **Route** `/contact` · **Access** PublicShell · Published records only  
 **Requirements** N08 E01–E05 Q03 · Q01, Q02 · [Master contracts](../../spec.md) · [Design](../../design.md) · [Requirements](../../Tactile_Website_Requirements.md)
 

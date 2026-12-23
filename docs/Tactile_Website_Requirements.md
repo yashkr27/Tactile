@@ -1,8 +1,12 @@
 # Tactile website requirements
 
-Draft 0.3 for review • 23 December 2026 • tactilesoftware.in
+Draft 0.4 for review • 23 December 2026 • tactilesoftware.in
 
-## Purpose of the first release
+## V1 • Public design only
+
+Review the ten public templates and visual states against [design.md](design.md) and the [delivery plan](IMPLEMENTATION_PLAN.md). Show sample data and simulated outcomes only. Exclude application implementation, CMS screens, storage, sign-in, form delivery, analytics and deployment.
+
+## V2 • Functional website and CMS
 
 Help a buyer identify a suitable product or service and send Tactile enough information to begin a useful conversation. A visitor who already knows a product name should be able to request a quote directly. Someone who only knows the problem should be able to ask for advice.
 
@@ -19,7 +23,7 @@ Tactile Software & Solutions Pvt. Ltd. has served institutions and businesses ac
 | Business IT teams | An IT manager wants to secure devices across branches. Explore endpoint protection and ask about implementation support. |
 | Existing customers | Find a phone number or email address quickly and identify the product or service that needs attention. |
 
-## Proposed scope
+## Proposed V2 scope
 
 Launch an English-language, mobile-friendly public website with a searchable catalogue, service descriptions, company information and an enquiry form. Include a private admin area with a content management system (CMS) so staff can update the site without changing code.
 
@@ -27,7 +31,7 @@ Defer checkout, customer accounts, support ticket tracking and live chat unless 
 
 ## How to read this draft
 
-The independent brand identity and admin CMS are required. Page structure, workflows and quality targets are proposals for review. Each numbered requirement is a proposed launch test. Technology and visual design remain open.
+V1 uses the visual parts of N01–N09, C01–C05, E01–E05 and Q01–Q02 for design review. All live behaviours, administration and production checks below apply to V2. The existing design system governs both phases.
 
 ---
 
@@ -115,7 +119,7 @@ Use these profile contacts on all pages. Confirm the form recipient and a backup
 
 # Admin portal and CMS
 
-The first release must let authorised Tactile staff manage public content without editing code or requesting a developer deployment. The proposed entry point is /admin. Keep staff tools separate from public navigation.
+V2 must let authorised Tactile staff manage public content without editing code or requesting a developer deployment. The proposed entry point is /admin. Keep staff tools separate from public navigation.
 
 ## Staff roles and proposed permissions
 
@@ -143,7 +147,7 @@ The CMS supports exactly two roles for a team of one or two people. One administ
 
 ---
 
-# Launch criteria and decisions
+# V2 launch criteria and decisions
 
 ## Proposed quality checks
 

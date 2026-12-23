@@ -1,5 +1,7 @@
 # Media library
 
+**V2 only.** This CMS page is excluded from V1 design and implementation. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
+
 **Route** `/admin/media` · **Access** AdminShell · Administrator and Editor  
 **Requirements** A06 C04 · Q01, Q02 · [Master contracts](../../spec.md) · [Design](../../design.md) · [Requirements](../../Tactile_Website_Requirements.md)
 
