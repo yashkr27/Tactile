@@ -1,45 +1,106 @@
-import { PUBLIC_ROUTES } from '@tactile/contracts';
-import { Button, StatusBadge } from '@tactile/ui';
-import { ExternalLink, ShieldCheck } from 'lucide-react';
-import type { ReactNode } from 'react';
-
-export interface AdminSurfaceShellProps {
-  children: ReactNode;
-}
-
-/**
- * Phase 1 shell boundary for the isolated @tactile/admin surface.
- * Uses Inter typography and wash canvas per docs/design.md and carries the
- * required Demo indicator and View website navigation per AGENTS.md.
- */
-export function AdminSurfaceShell({ children }: AdminSurfaceShellProps) {
+'use client';
+import { useEffect, useState, type ReactNode } from 'react';
+import { store } from '@tactile/client';
+import { useWorkspace, title } from '../components/workspace';
+import {
+  LayoutDashboard,
+  Files,
+  Images,
+  Users,
+  Settings,
+  ExternalLink,
+  LogOut,
+  Menu,
+  RotateCcw,
+} from 'lucide-react';
+export function AdminSurfaceShell({ children }: { children: ReactNode }) {
+  const [path, setPath] = useState(''),
+    [open, setOpen] = useState(false),
+    { activeRole, storageNotice } = useWorkspace();
+  useEffect(() => {
+    setPath(location.pathname);
+    return store().attachCrossTabSync();
+  }, []);
+  useEffect(() => {
+    if (path && path !== '/admin' && !activeRole) location.replace('/admin');
+  }, [path, activeRole]);
+  const admin = activeRole === 'administrator';
+  if (!path) return <div className="wrap compact">Opening demo…</div>;
+  if (path === '/admin') return <>{children}</>;
+  if (!activeRole) return null;
   return (
-    <div className="min-h-screen bg-[var(--wash)] font-[var(--font-sans)] text-[var(--ink)]">
-      <header className="border-b border-[var(--line)] bg-[var(--white)]">
-        <div className="mx-auto flex min-h-[72px] max-w-[var(--container-public-max)] flex-wrap items-center justify-between gap-4 px-4 py-3 md:px-8">
-          <div className="flex items-center gap-3">
-            <span className="text-[1rem] font-semibold text-[var(--ink)]">
-              Tactile Staff Portal
-            </span>
-            <StatusBadge tone="warning">
-              <ShieldCheck className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-              <span>Demo • Sample data</span>
-            </StatusBadge>
-          </div>
-          <Button asChild variant="secondary" size="compact">
-            <a href={PUBLIC_ROUTES.home}>
-              <span>View website</span>
-              <ExternalLink className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-            </a>
-          </Button>
+    <div className="admin">
+      <aside className={open ? 'open' : ''}>
+        <a href="/" aria-label="View website">
+          <span className="logo" role="img" aria-label="Tactile" />
+        </a>
+        <div className="ey">Workspace</div>
+        {['Dashboard', 'Content', 'Media', 'Staff', 'Settings']
+          .slice(0, admin ? 5 : 3)
+          .map((x, j) => {
+            const Icon = [LayoutDashboard, Files, Images, Users, Settings][j]!,
+              url = '/admin/' + x.toLowerCase();
+            return (
+              <a key={x} href={url} className={path.startsWith(url) ? 'active' : ''}>
+                <Icon size={20} />
+                {x}
+              </a>
+            );
+          })}
+        <div className="stack">
+          <a href="/">
+            <ExternalLink size={18} /> View website
+          </a>
+          <button
+            onClick={() => {
+              store().setActiveRole(null);
+              location.assign('/admin');
+            }}
+          >
+            <LogOut size={18} /> Sign out
+          </button>
+          <button
+            onClick={() => {
+              if (
+                confirm('Reset the Tactile demo in this browser? Sample changes will be removed.')
+              ) {
+                store().resetDemo();
+                location.assign('/admin');
+              }
+            }}
+          >
+            <RotateCcw size={18} /> Reset demo
+          </button>
         </div>
-      </header>
-      <main
-        id="admin-main"
-        className="mx-auto max-w-[var(--container-public-max)] px-4 py-10 md:px-8"
-      >
-        {children}
-      </main>
+      </aside>
+      <div className="shellmain">
+        <div className="top">
+          <div className="bar wrap">
+            <div className="row">
+              <button
+                aria-label="Navigation"
+                aria-expanded={open}
+                onClick={() => setOpen(!open)}
+                className="mobile"
+              >
+                <Menu />
+              </button>
+              <span className="tag gold">Demo • Sample data</span>
+            </div>
+            <a href="/admin" className="tag" title="Switch demo persona">
+              {title(activeRole)}
+            </a>
+          </div>
+        </div>
+        <main className="wrap">
+          {storageNotice && <p className="demo-alert">{storageNotice}</p>}
+          {!admin && ['/admin/staff', '/admin/settings'].includes(path) ? (
+            <h1>Administrator access required</h1>
+          ) : (
+            children
+          )}
+        </main>
+      </div>
     </div>
   );
 }
