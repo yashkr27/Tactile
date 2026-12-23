@@ -2,7 +2,24 @@
 
 Public website, staff CMS and supporting API for Tactile Software & Solutions Pvt. Ltd.
 
-This repository currently contains the documentation baseline. Application code and the build toolchain have yet to be added.
+This repository contains the V1 documentation baseline and Phase 1 monorepo scaffold (Next.js App Router, TypeScript, Tailwind CSS, Turborepo, pnpm workspaces, shadcn/ui, Lucide React and Motion). See [ADR-0001](docs/decisions/0001-v1-monorepo-toolchain-and-single-origin-runtime.md) and [ADR-0002](docs/decisions/0002-design-system-tailwind-shadcn-lucide-motion.md) for the recorded architecture decisions.
+
+## Workspace commands
+
+Require Node.js `>=22` and `pnpm@10.28.2`.
+
+```bash
+pnpm install        # Install workspace dependencies
+pnpm dev            # Run Next.js App Router dev server on http://localhost:3000 (/ and /admin)
+pnpm lint           # Run ESLint + architectural import-boundary checks across all workspaces
+pnpm typecheck      # Run strict TypeScript checks across all workspaces
+pnpm format:check   # Verify Prettier formatting
+pnpm build          # Run Turborepo production build (@tactile/web)
+```
+
+### Single Vercel deployment
+
+Connect one Vercel project to this repository with **Root Directory** set to `apps/web` (Vercel reads `apps/web/vercel.json`, installs from the monorepo root with `pnpm install --frozen-lockfile`, and runs `pnpm turbo run build --filter=@tactile/web`). Both `develop` (preview) and `main` (production) serve public (`/`) and admin (`/admin/*`) routes from the same origin.
 
 ## Current scope
 

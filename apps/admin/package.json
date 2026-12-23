@@ -1,0 +1,37 @@
+{
+  "name": "@tactile/admin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./shell": "./src/shell/index.tsx",
+    "./routes": "./src/routes/index.tsx"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "clean": "node -e \"process.exit(0)\""
+  },
+  "dependencies": {
+    "@tactile/client": "workspace:*",
+    "@tactile/contracts": "workspace:*",
+    "@tactile/rendering": "workspace:*",
+    "@tactile/tokens": "workspace:*",
+    "@tactile/ui": "workspace:*",
+    "lucide-react": "^0.511.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tactile/config": "workspace:*",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.5",
+    "eslint": "^9.26.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "typescript": "^5.8.3"
+  }
+}

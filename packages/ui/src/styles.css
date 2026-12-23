@@ -1,0 +1,72 @@
+/*
+ * Shared base styles and Tailwind v4 theme bridge for @tactile/ui.
+ * Maps Tailwind utility tokens directly to @tactile/tokens CSS variables
+ * so public and admin surfaces share one visual theme (ADR-0002).
+ */
+
+@import '@tactile/tokens/tokens.css';
+
+@theme inline {
+  --color-white: var(--white);
+  --color-wash: var(--wash);
+  --color-tint: var(--tint);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-action: var(--action);
+  --color-hover: var(--hover);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-focus: var(--focus);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  /* shadcn/ui semantic colour bridges */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+
+  --radius-control: var(--radius-control);
+  --radius-card: var(--radius-card);
+}
+
+@layer base {
+  html {
+    background-color: var(--white);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--white);
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.625;
+  }
+
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus);
+    outline-offset: var(--focus-ring-offset);
+  }
+}

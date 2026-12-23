@@ -1,0 +1,22 @@
+{
+  "name": "@tactile/client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "clean": "node -e \"process.exit(0)\""
+  },
+  "dependencies": {
+    "@tactile/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "@tactile/config": "workspace:*",
+    "eslint": "^9.26.0",
+    "typescript": "^5.8.3"
+  }
+}

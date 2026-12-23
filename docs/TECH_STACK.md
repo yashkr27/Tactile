@@ -1,17 +1,17 @@
 # Technology choices
 
-V1 targets one Vercel project with both demo surfaces and browser-local state. A static public site can remain independent of PostgreSQL, authentication and any CMS. The following V2 recommendations are unapproved. No vendor account, payment or package installation is required now.
+V1 targets one Vercel project with both demo surfaces and browser-local state. Phase 1 scaffolding decisions are recorded in [ADR-0001](decisions/0001-v1-monorepo-toolchain-and-single-origin-runtime.md) and [ADR-0002](decisions/0002-design-system-tailwind-shadcn-lucide-motion.md). A static public site can remain independent of PostgreSQL, authentication and any CMS. V2 persistence, CMS, identity and delivery recommendations remain unapproved.
 
-| Area | V2 candidate | Reason and decision condition |
+| Area | V1 selected / V2 candidate | Reason and decision condition |
 | --- | --- | --- |
-| Workspace | TypeScript, pnpm workspaces | Share types and use one lockfile. Add Turborepo only if task orchestration or caching is useful. |
-| Web | Next.js App Router, React | Public pages and dynamic catalogue routes. Map framework entry points in the architecture before scaffolding. |
-| Visual system | Tailwind CSS with CSS variables, selected accessible controls | Match design.md. Avoid a second theme. Prefer CSS transitions for the documented motion. |
-| CMS | Custom administration or self-hosted Payload | Evaluate the same editorial tasks and maintenance cost in CMS.md. |
-| Server | Next.js handlers with domain services | Prefer one deployment initially if compatible with access boundaries. A combined runtime requires an architecture decision before app imports or directory changes. |
-| Persistence | PostgreSQL and private object storage | Relational catalogue, revisions and media references. Select providers after evaluating cost, region, recovery and portability. |
-| Identity and delivery | Managed staff identity with MFA and transactional email | Evaluate recovery, delivery events and duplicate handling. No account commitments yet. |
-| Testing | Vitest, Playwright, GitHub Actions | Cover authorisation, revision changes, accessibility and the buyer journeys. |
+| Workspace | **V1 selected:** TypeScript (strict), pnpm workspaces, Turborepo, ESLint, Prettier | Single lockfile (`pnpm-lock.yaml`), fast task orchestration/caching, enforced monorepo import boundaries (`tooling/config/`). |
+| Web & single-origin host | **V1 selected:** Next.js App Router, React (`apps/web`) mounting `@tactile/admin` via `apps/web/src/app/admin/**` | One Vercel deployment and one origin for `/` and `/admin/*` with shared browser-local state; see [ADR-0001](decisions/0001-v1-monorepo-toolchain-and-single-origin-runtime.md). |
+| Visual system | **V1 selected:** Tailwind CSS v4, shadcn/ui (Radix), Lucide React, Motion, locally hosted Manrope & Inter WOFF2 | Single theme mapped directly to `@tactile/tokens` (`design.md`); reduced-motion-safe transitions via `MotionConfig`; see [ADR-0002](decisions/0002-design-system-tailwind-shadcn-lucide-motion.md). |
+| CMS | **V2 candidate:** Custom administration or self-hosted Payload | Evaluate the same editorial tasks and maintenance cost in CMS.md. Excluded from V1. |
+| Server | **V2 candidate:** Next.js handlers with domain services (`apps/api`) | Excluded from V1. Prefer one deployment initially if compatible with access boundaries. |
+| Persistence | **V2 candidate:** PostgreSQL and private object storage (`database/`) | Excluded from V1. Relational catalogue, revisions and media references. Select providers after evaluating cost, region, recovery and portability. |
+| Identity and delivery | **V2 candidate:** Managed staff identity with MFA and transactional email | Excluded from V1. Evaluate recovery, delivery events and duplicate handling. No account commitments yet. |
+| Testing | **V2 candidate:** Vitest, Playwright, GitHub Actions | Cover authorisation, revision changes, accessibility and the buyer journeys. |
 
 ## Decisions required before coding
 
