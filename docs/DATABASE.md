@@ -1,6 +1,6 @@
 # Persistence model
 
-**V1 needs no database.** Design examples are local and fictional. Static delivery also needs no application database or DBA. PostgreSQL remains optional. Only a functional CMS needs durable storage for content and its publication history even when there is just one staff account. This is a logical model, not a migration script.
+**V1 needs no database.** Use bundled samples and versioned browser storage as defined in [AGENTS.md](../AGENTS.md). Static delivery also needs no application database or DBA. PostgreSQL remains optional. Only a functional CMS needs durable storage for content and its publication history even when there is just one staff account. This is a logical model, not a migration script.
 
 | Entity | Key fields and relationships |
 | --- | --- |

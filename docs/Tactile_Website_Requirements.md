@@ -4,7 +4,7 @@ Draft 0.5 for review • 23 December 2026 • tactilesoftware.in
 
 ## V1 • Public and admin design demo
 
-Review the ten public and nine admin templates and visual states against [design.md](design.md) and the [delivery plan](IMPLEMENTATION_PLAN.md). Show sample data and simulated outcomes only. Show sign-in, draft editing and publishing as mockups. Exclude actual identity checks, storage, CMS operations, form delivery, analytics and deployment.
+Review ten public and nine admin templates against [design.md](design.md). Use [browser-local simulations](../AGENTS.md) for login, editing and publication. Real services and production infrastructure remain out of scope.
 
 ## Static delivery option
 

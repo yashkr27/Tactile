@@ -6,7 +6,7 @@ This repository currently contains the documentation baseline. Application code 
 
 ## Current scope
 
-**V1 is a design demo for ten public and nine admin templates.** Start with the [delivery plan](docs/IMPLEMENTATION_PLAN.md) and [contributor instructions](AGENTS.md). Admin screens are illustrative only. The company can choose a static public site after the demo. A working CMS, PostgreSQL and integrations are optional V2 decisions. The original [design system](docs/design.md) remains in effect.
+**V1 is a design demo for ten public and nine admin templates.** Start with the [delivery plan](docs/IMPLEMENTATION_PLAN.md) and [contributor instructions](AGENTS.md). The planned interactive admin demo uses browser-local sample content. Enter at `/admin` and continue to `/admin/dashboard`. The company can choose a static public site after the demo. A working CMS, PostgreSQL and integrations are optional V2 decisions. The original [design system](docs/design.md) remains in effect.
 
 ## V2 planning documents
 

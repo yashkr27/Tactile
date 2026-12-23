@@ -1,6 +1,6 @@
 # CMS decision and editorial workflow
 
-**V1 screens only • V2 implementation optional.** Design all staff screens using inert examples. If the company chooses static delivery, omit the CMS entirely. The nine [admin specifications](admin/) describe the desired result independently of the vendor.
+**V1 interactive demo • V2 CMS optional.** Simulate editing locally under [AGENTS.md](../AGENTS.md). If the company chooses static delivery, omit the CMS entirely. The nine [admin specifications](admin/) describe the desired result independently of the vendor.
 
 ## Build or adopt
 

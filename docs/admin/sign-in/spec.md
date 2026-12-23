@@ -1,8 +1,8 @@
 # Staff sign-in
 
-**V1 • Admin mockup only.** Show a labelled demo with fictional data and inert controls. All route, access and functional behaviour below is conditional on V2. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
+**V1 • Interactive demo.** Use sample data and the [browser simulation rules](../../../AGENTS.md). Real authentication and server operations remain optional V2 work. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
 
-**Route** `/admin/login` · **Access** AuthShell · Signed-out staff  
+**Route** `/admin` · **Access** AuthShell · Signed-out staff\
 **Requirements** A01 A02 · Q01, Q02 · [Master contracts](../../spec.md) · [Design](../../design.md) · [Requirements](../../Tactile_Website_Requirements.md)
 
 ## Visitor goal
@@ -15,7 +15,7 @@ Authenticate an individual staff member before loading any private content.
 | --- | --- | --- |
 | 1 | IdentityStep | Offer the configured identity provider’s sign-in method. No public registration or role choice. |
 | 2 | FactorStep | Complete a second factor through the provider. Offer its recovery path and an option to cancel. |
-| 3 | SessionRedirect | After both steps verify active membership and redirect to the requested permitted admin path or /admin. |
+| 3 | SessionRedirect | After both steps verify active membership and redirect to the requested permitted admin path or /admin/dashboard. |
 
 ## Exceptional states
 
@@ -27,7 +27,7 @@ Use a centred form up to 420px with one action per step. Support keyboard naviga
 
 ## V1 visual review
 
-- [ ] Show the specified components and exceptional states as design frames at 360, 768 and 1440px. Confirm no real input, requests or saved changes.
+- [ ] Show the specified components and exceptional states as design frames at 360, 768 and 1440px. Check local interactions and reset. Confirm no real credentials, uploads or server writes.
 
 ## Optional V2 functional checklist
 

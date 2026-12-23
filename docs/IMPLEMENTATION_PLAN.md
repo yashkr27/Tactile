@@ -1,8 +1,8 @@
 # Delivery plan
 
-**Active phase • V1 design only** | [Requirements](Tactile_Website_Requirements.md) | [Component index](spec.md) | [Design system](design.md)
+**Active phase • V1 interactive frontend demo** | [Requirements](Tactile_Website_Requirements.md) | [Component index](spec.md) | [Design system](design.md)
 
-V1 is a design review milestone. A functional CMS is an optional V2 path. The specifications describe the final experience so a designer can account for future states. Their presence does not initiate implementation.
+V1 is a browser-only demonstration. See [AGENTS.md](../AGENTS.md) for mock roles, local state and the Vercel branch workflow. A functional CMS is an optional V2 path. The specifications describe the final experience so a designer can account for future states. Their presence does not initiate implementation.
 
 ## V1 • Public design
 
@@ -18,11 +18,11 @@ Use the existing design system without reopening the palette or typography. Keep
 
 ## V1 • Admin design demo
 
-Include nine screen designs using the existing CMS visual rules. Show a persistent “Demo • Sample data” indicator. Use annotated frames or local navigation between frames. Controls never authenticate, upload, publish, modify accounts or persist data.
+Include nine interactive admin screens. Show “Demo • Sample data”. Use local personas and browser-only fixtures. Verify that a simulated publish changes the public view, then reset the demo. No real service calls.
 
 | Screens | Demonstrate visually |
 | --- | --- |
-| Sign-in and dashboard | Empty credential controls, sample counts, review queue and recent changes |
+| Sign-in and dashboard | Demo persona selector, sample counts, review queue and recent changes |
 | Content list, editor and preview | Find a fictional product, show an edited draft and compare mobile and desktop previews |
 | Media and history | Sample asset details, revision differences and a restore confirmation |
 | Staff and settings | Administrator and Editor permissions, sample contact settings and inactive controls |
@@ -30,7 +30,7 @@ Include nine screen designs using the existing CMS visual rules. Show a persiste
 ### Design acceptance
 
 - [ ] Review ten public templates and nine admin templates at 360, 768 and 1440px. Confirm the logo remains readable and responsive navigation fits.
-- [ ] Trace Home → Products → Product detail → Quote and Services → Service detail → Contact in frames or a local click-through. Check the proposed Back behaviour and context labels.
+- [ ] Trace Home → Products → Product detail → Quote and Services → Service detail → Contact in the local click-through. Check the proposed Back behaviour and context labels.
 - [ ] Inspect keyboard focus styling, reading order, contrast, large-text reflow, empty lists, unavailable media and long copy. Record runtime accessibility tests for V2.
 - [ ] Use fictional data. Disable actual submissions, calls, email, tracking and external side effects. No live action may be presented as completed.
 - [ ] Record the reviewed design version, owner feedback and unresolved decisions. Review does not authorise a public launch.

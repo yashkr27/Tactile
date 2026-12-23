@@ -6,7 +6,7 @@ All public website, staff CMS and server work belongs in this repository. This c
 
 ## Release boundary
 
-V1 covers public and administrative design mockups only. If a static site is selected after review, ship only approved public pages and assets. Omit admin mockups, private data, server modules and database infrastructure. The full application boundaries below apply only to an approved V2 CMS build. See [the delivery plan](docs/IMPLEMENTATION_PLAN.md). Any CMS-specific layout change requires a decision record before implementation.
+V1 covers interactive public and admin demo screens on one Vercel origin. Follow [AGENTS.md](AGENTS.md) for local state and branch rules. If a static site is selected after review, ship only approved public pages and assets. Omit admin mockups, private data, server modules and database infrastructure. The full application boundaries below apply only to an approved V2 CMS build. See [the delivery plan](docs/IMPLEMENTATION_PLAN.md). Any CMS-specific layout change requires a decision record before implementation.
 
 ## Root allowlist
 
@@ -63,8 +63,8 @@ Use lowercase kebab-case feature IDs. Preserve these IDs even where a URL differ
 | `/contact` | [public/contact/spec.md](docs/public/contact/spec.md) | `web/src/features/contact/` |
 | `/privacy` | [public/privacy/spec.md](docs/public/privacy/spec.md) | `web/src/features/privacy/` |
 | `unmatched public URL` | [public/not-found/spec.md](docs/public/not-found/spec.md) | `web/src/features/not-found/` |
-| `/admin/login` | [admin/sign-in/spec.md](docs/admin/sign-in/spec.md) | `admin/src/features/sign-in/` |
-| `/admin` | [admin/dashboard/spec.md](docs/admin/dashboard/spec.md) | `admin/src/features/dashboard/` |
+| `/admin` | [admin/sign-in/spec.md](docs/admin/sign-in/spec.md) | `admin/src/features/sign-in/` |
+| `/admin/dashboard` | [admin/dashboard/spec.md](docs/admin/dashboard/spec.md) | `admin/src/features/dashboard/` |
 | `/admin/content` | [admin/content/spec.md](docs/admin/content/spec.md) | `admin/src/features/content/` |
 | `/admin/content/{id}` | [admin/editor/spec.md](docs/admin/editor/spec.md) | `admin/src/features/editor/` |
 | `/admin/preview/{revision}` | [admin/preview/spec.md](docs/admin/preview/spec.md) | `admin/src/features/preview/` |

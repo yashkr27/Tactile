@@ -4,7 +4,7 @@ Draft 0.3 · 23 December 2026 · Based on [requirements v0.5](Tactile_Website_Re
 
 ## Phase boundary
 
-V1 includes all 19 public and admin designs with sample data only. Use [the plan](IMPLEMENTATION_PLAN.md) for review. No software implementation or production service is authorised by this specification. Admin paths identify design frames. Functional admin routes, persistence, authentication, delivery, APIs and CMS release checks apply only if V2 is commissioned. A static site may ship separately with only public pages. See [CMS options](CMS.md) and [API contracts](API.md).
+V1 includes all 19 interactive demo templates. Follow the [local simulation contract](../AGENTS.md) and [delivery plan](IMPLEMENTATION_PLAN.md). All real authentication, persistent server operations, delivery and production checks below belong to optional V2. Public and staff views share a browser-local store.
 
 ## Before writing code
 
@@ -32,8 +32,8 @@ The order in the last column is the default reading order inside the shared shel
 | [Contact and quotes](public/contact/spec.md) | `/contact` | ContactBlock, EnquiryType, EnquiryFields, PrivacyLink, SubmitRequest, Receipt |
 | [Privacy notice](public/privacy/spec.md) | `/privacy` | NoticeHeading, NoticeBody, PrivacyContact |
 | [Page not found](public/not-found/spec.md) | `unmatched public URL` | MissingPage, RecoveryLinks |
-| [Staff sign-in](admin/sign-in/spec.md) | `/admin/login` | IdentityStep, FactorStep, SessionRedirect |
-| [Admin dashboard](admin/dashboard/spec.md) | `/admin` | WorkCounts, ReviewQueue, RecentChanges, QuickActions |
+| [Staff sign-in](admin/sign-in/spec.md) | `/admin` | IdentityStep, FactorStep, SessionRedirect |
+| [Admin dashboard](admin/dashboard/spec.md) | `/admin/dashboard` | WorkCounts, ReviewQueue, RecentChanges, QuickActions |
 | [Content list](admin/content/spec.md) | `/admin/content` | ContentToolbar, RecordTable, CreateRecord, ArchiveDialog |
 | [Content editor](admin/editor/spec.md) | `/admin/content/{id}` | RecordHeader, FieldGroups, MetadataPanel, DraftActions, DecisionBar |
 | [Private preview](admin/preview/spec.md) | `/admin/preview/{revision}` | PreviewBar, ViewportControl, PreviewCanvas |

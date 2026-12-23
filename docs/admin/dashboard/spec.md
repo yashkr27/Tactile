@@ -1,8 +1,8 @@
 # Admin dashboard
 
-**V1 • Admin mockup only.** Show a labelled demo with fictional data and inert controls. All route, access and functional behaviour below is conditional on V2. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
+**V1 • Interactive demo.** Use sample data and the [browser simulation rules](../../../AGENTS.md). Real authentication and server operations remain optional V2 work. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
 
-**Route** `/admin` · **Access** AdminShell · Administrator and Editor  
+**Route** `/admin/dashboard` · **Access** AdminShell · Administrator and Editor\
 **Requirements** A02 A03 · Q01, Q02 · [Master contracts](../../spec.md) · [Design](../../design.md) · [Requirements](../../Tactile_Website_Requirements.md)
 
 ## Visitor goal
@@ -28,7 +28,7 @@ Use three summary tiles above the queue on desktop. On phones stack counts and s
 
 ## V1 visual review
 
-- [ ] Show the specified components and exceptional states as design frames at 360, 768 and 1440px. Confirm no real input, requests or saved changes.
+- [ ] Show the specified components and exceptional states as design frames at 360, 768 and 1440px. Check local interactions and reset. Confirm no real credentials, uploads or server writes.
 
 ## Optional V2 functional checklist
 
