@@ -185,26 +185,27 @@ export function createDemoStore(defaultSnapshot: DemoStateSnapshot): DemoStore {
 
     resetDemo() {
       const freshSnapshot = cloneSnapshot(defaultSnapshot);
+      let failed = false;
 
       if (typeof window !== 'undefined') {
         try {
           window.localStorage.removeItem(DEMO_CONTENT_STORAGE_KEY);
           window.localStorage.setItem(DEMO_CONTENT_STORAGE_KEY, JSON.stringify(freshSnapshot));
         } catch {
-          // Fall back silently to in-memory reset
+          failed = true;
         }
         try {
           window.sessionStorage.removeItem(DEMO_PERSONA_SESSION_KEY);
         } catch {
-          // Fall back silently to in-memory reset
+          failed = true;
         }
       }
 
       state = {
         snapshot: freshSnapshot,
         activeRole: null,
-        storageStatus: state.storageStatus,
-        storageNotice: null,
+        storageStatus: failed ? 'memory-fallback' : 'persistent',
+        storageNotice: failed ? 'Reset only affected memory. Storage is unavailable.' : null,
       };
       notify();
     },
@@ -220,6 +221,11 @@ export function createDemoStore(defaultSnapshot: DemoStateSnapshot): DemoStore {
         }
 
         if (event.newValue === null) {
+          try {
+            window.sessionStorage.removeItem(DEMO_PERSONA_SESSION_KEY);
+          } catch {
+            /* Storage may be unavailable. */
+          }
           state = {
             ...state,
             snapshot: cloneSnapshot(defaultSnapshot),
@@ -258,3 +264,4 @@ export function createDemoStore(defaultSnapshot: DemoStateSnapshot): DemoStore {
     },
   };
 }
+export * from './catalogue';
