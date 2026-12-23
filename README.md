@@ -1,0 +1,14 @@
+# Tactile
+
+Public website, staff CMS and supporting API for Tactile Software & Solutions Pvt. Ltd.
+
+This repository currently contains the documentation baseline. Application code and the build toolchain have yet to be added.
+
+## Start here
+
+1. Read [the monorepo architecture](ARCHITECTURE.md) before creating files.
+2. Review [functional requirements](docs/Tactile_Website_Requirements.md) and [the master specification](docs/spec.md).
+3. Open the target page’s spec.md from the master index. It governs that page’s implementation and tests.
+4. Apply [the design system](docs/design.md) and use the [content library](docs/Tactile_Content_Library.md) for approved copy.
+
+The baseline covers [10 public templates](docs/public/) and [9 CMS templates](docs/admin/). The two CMS roles are Administrator and Editor. See the architecture for the complete URL-to-folder mapping and the change checklist.
