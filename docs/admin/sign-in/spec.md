@@ -1,6 +1,6 @@
 # Staff sign-in
 
-**V2 only.** This CMS page is excluded from V1 design and implementation. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
+**V1 • Admin mockup only.** Show a labelled demo with fictional data and inert controls. All route, access and functional behaviour below is conditional on V2. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
 
 **Route** `/admin/login` · **Access** AuthShell · Signed-out staff  
 **Requirements** A01 A02 · Q01, Q02 · [Master contracts](../../spec.md) · [Design](../../design.md) · [Requirements](../../Tactile_Website_Requirements.md)
@@ -25,7 +25,11 @@ Show a generic error for invalid or disabled accounts. Handle cancelled and expi
 
 Use a centred form up to 420px with one action per step. Support keyboard navigation and password managers.
 
-## Acceptance checklist
+## V1 visual review
+
+- [ ] Show the specified components and exceptional states as design frames at 360, 768 and 1440px. Confirm no real input, requests or saved changes.
+
+## Optional V2 functional checklist
 
 - [ ] Attempt direct access to a draft before completing the second factor. Confirm no content is returned.
 - [ ] Sign out and verify browser Back cannot recover the dashboard.

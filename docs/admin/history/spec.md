@@ -1,6 +1,6 @@
 # Revision history
 
-**V2 only.** This CMS page is excluded from V1 design and implementation. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
+**V1 • Admin mockup only.** Show a labelled demo with fictional data and inert controls. All route, access and functional behaviour below is conditional on V2. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
 
 **Route** `/admin/content/{id}/history` · **Access** AdminShell · Administrator and Editor  
 **Requirements** A07 A09 A10 · Q01, Q02 · [Master contracts](../../spec.md) · [Design](../../design.md) · [Requirements](../../Tactile_Website_Requirements.md)
@@ -25,7 +25,11 @@ Flag missing or retired dependencies. Require replacement before publishing. A f
 
 Use a split comparison at desktop widths and labelled Before and After blocks on phones. Indicate additions and removals in words.
 
-## Acceptance checklist
+## V1 visual review
+
+- [ ] Show the specified components and exceptional states as design frames at 360, 768 and 1440px. Confirm no real input, requests or saved changes.
+
+## Optional V2 functional checklist
 
 - [ ] Restore version two after publishing version five. Five stays live and two remains in history.
 - [ ] Verify an editor can inspect changes but cannot restore through the interface or server.

@@ -1,6 +1,6 @@
 # Content editor
 
-**V2 only.** This CMS page is excluded from V1 design and implementation. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
+**V1 • Admin mockup only.** Show a labelled demo with fictional data and inert controls. All route, access and functional behaviour below is conditional on V2. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
 
 **Route** `/admin/content/{id}` · **Access** AdminShell · Administrator and Editor  
 **Requirements** A04 A05 A07 A08 C02–C05 · Q01, Q02 · [Master contracts](../../spec.md) · [Design](../../design.md) · [Requirements](../../Tactile_Website_Requirements.md)
@@ -27,7 +27,11 @@ A stale revision prompts comparison and reload without silent overwrite. Keep un
 
 Group fields in a main column with a status sidebar. Move status above fields on phones. Ensure actions never obscure the focused field.
 
-## Acceptance checklist
+## V1 visual review
+
+- [ ] Show the specified components and exceptional states as design frames at 360, 768 and 1440px. Confirm no real input, requests or saved changes.
+
+## Optional V2 functional checklist
 
 - [ ] Save a product and verify the public site is unchanged. Reject a duplicate slug.
 - [ ] Submit, approve, then edit. Verify the previous approval cannot publish the new revision.

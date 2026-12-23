@@ -2,7 +2,7 @@
 
 ## V1 design review
 
-Use synthetic fields only. No credentials, file uploads, data capture, live forms, analytics or service connections. Label simulated receipts. Keep private staff data, client permissions and operational notes out of public mockups.
+Use synthetic fields only. Admin sign-in and roles are visual examples. Never accept real credentials or include the demo portal in static production output. No credentials, file uploads, data capture, live forms, analytics or service connections. Label simulated receipts. Keep private staff data, client permissions and operational notes out of public mockups.
 
 ## V2 implementation checks
 

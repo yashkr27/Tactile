@@ -1,6 +1,6 @@
 # CMS decision and editorial workflow
 
-**V2 only • decision open.** V1 excludes staff screens and CMS integration. The nine [admin specifications](admin/) describe the desired result independently of the vendor.
+**V1 screens only • V2 implementation optional.** Design all staff screens using inert examples. If the company chooses static delivery, omit the CMS entirely. The nine [admin specifications](admin/) describe the desired result independently of the vendor.
 
 ## Build or adopt
 

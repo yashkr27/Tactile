@@ -1,6 +1,6 @@
 # Media library
 
-**V2 only.** This CMS page is excluded from V1 design and implementation. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
+**V1 • Admin mockup only.** Show a labelled demo with fictional data and inert controls. All route, access and functional behaviour below is conditional on V2. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
 
 **Route** `/admin/media` · **Access** AdminShell · Administrator and Editor  
 **Requirements** A06 C04 · Q01, Q02 · [Master contracts](../../spec.md) · [Design](../../design.md) · [Requirements](../../Tactile_Website_Requirements.md)
@@ -26,7 +26,11 @@ Show per-file errors and retry. Block use of unverified files. Replacing a file 
 
 Use a responsive thumbnail grid. Show details beside the grid on desktop and in a full-width panel on phones.
 
-## Acceptance checklist
+## V1 visual review
+
+- [ ] Show the specified components and exceptional states as design frames at 360, 768 and 1440px. Confirm no real input, requests or saved changes.
+
+## Optional V2 functional checklist
 
 - [ ] Upload a mismatched file and verify it cannot be selected.
 - [ ] Block an informative image without alt text. Accept a decorative image with empty alt.

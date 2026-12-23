@@ -1,12 +1,16 @@
 # Tactile website requirements
 
-Draft 0.4 for review • 23 December 2026 • tactilesoftware.in
+Draft 0.5 for review • 23 December 2026 • tactilesoftware.in
 
-## V1 • Public design only
+## V1 • Public and admin design demo
 
-Review the ten public templates and visual states against [design.md](design.md) and the [delivery plan](IMPLEMENTATION_PLAN.md). Show sample data and simulated outcomes only. Exclude application implementation, CMS screens, storage, sign-in, form delivery, analytics and deployment.
+Review the ten public and nine admin templates and visual states against [design.md](design.md) and the [delivery plan](IMPLEMENTATION_PLAN.md). Show sample data and simulated outcomes only. Show sign-in, draft editing and publishing as mockups. Exclude actual identity checks, storage, CMS operations, form delivery, analytics and deployment.
 
-## V2 • Functional website and CMS
+## Static delivery option
+
+The demo can lead to a static public site with file-based updates and direct contact links. It requires no staff portal, application database or database administrator. Exclude all demo screens and simulated actions from production. Functional CMS requirements below apply only if selected.
+
+## V2 • Optional functional website and CMS
 
 Help a buyer identify a suitable product or service and send Tactile enough information to begin a useful conversation. A visitor who already knows a product name should be able to request a quote directly. Someone who only knows the problem should be able to ask for advice.
 
@@ -31,7 +35,7 @@ Defer checkout, customer accounts, support ticket tracking and live chat unless 
 
 ## How to read this draft
 
-V1 uses the visual parts of N01–N09, C01–C05, E01–E05 and Q01–Q02 for design review. All live behaviours, administration and production checks below apply to V2. The existing design system governs both phases.
+V1 uses the visual parts of N01–N09, C01–C05, E01–E05, A01–A09 and Q01–Q02 for design review. Live administration, backup and integration checks below apply only to the CMS path. The existing design system governs both phases.
 
 ---
 

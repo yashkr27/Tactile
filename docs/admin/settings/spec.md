@@ -1,6 +1,6 @@
 # Site settings
 
-**V2 only.** This CMS page is excluded from V1 design and implementation. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
+**V1 • Admin mockup only.** Show a labelled demo with fictional data and inert controls. All route, access and functional behaviour below is conditional on V2. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
 
 **Route** `/admin/settings` · **Access** AdminShell · Administrator only  
 **Requirements** A02 A04 A10 Q04 Q05 · Q01, Q02 · [Master contracts](../../spec.md) · [Design](../../design.md) · [Requirements](../../Tactile_Website_Requirements.md)
@@ -26,7 +26,11 @@ Block editor access. Warn on stale or failed backups. Keep the previous live set
 
 Use labelled sections with an in-page index. Stack redirect pairs on phones and keep validation near inputs.
 
-## Acceptance checklist
+## V1 visual review
+
+- [ ] Show the specified components and exceptional states as design frames at 360, 768 and 1440px. Confirm no real input, requests or saved changes.
+
+## Optional V2 functional checklist
 
 - [ ] Change the footer telephone number. Confirm it appears only after publishing and matches the clickable link.
 - [ ] Reject a circular redirect. Confirm /about-us/ and /contact-us/ each resolve in one permanent redirect.

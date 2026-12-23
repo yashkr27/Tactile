@@ -1,6 +1,6 @@
 # Technology choices
 
-V1 requires design references and sample content only. The following V2 recommendations are unapproved. No vendor account, payment or package installation is required now.
+V1 uses only design references and fictional interactions for public and admin screens. A static public site can remain independent of PostgreSQL, authentication and any CMS. The following V2 recommendations are unapproved. No vendor account, payment or package installation is required now.
 
 | Area | V2 candidate | Reason and decision condition |
 | --- | --- | --- |

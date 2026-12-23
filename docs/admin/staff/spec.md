@@ -1,6 +1,6 @@
 # Staff access
 
-**V2 only.** This CMS page is excluded from V1 design and implementation. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
+**V1 • Admin mockup only.** Show a labelled demo with fictional data and inert controls. All route, access and functional behaviour below is conditional on V2. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
 
 **Route** `/admin/staff` · **Access** AdminShell · Administrator only  
 **Requirements** A01 A02 · Q01, Q02 · [Master contracts](../../spec.md) · [Design](../../design.md) · [Requirements](../../Tactile_Website_Requirements.md)
@@ -25,7 +25,11 @@ Reject any action leaving no active administrator. Show an access-denied screen 
 
 Use compact rows with explicit action labels. On narrow screens stack identity and role above actions.
 
-## Acceptance checklist
+## V1 visual review
+
+- [ ] Show the specified components and exceptional states as design frames at 360, 768 and 1440px. Confirm no real input, requests or saved changes.
+
+## Optional V2 functional checklist
 
 - [ ] Attempt to disable the only administrator and verify access remains intact.
 - [ ] Disable the second account and verify its next private request fails.

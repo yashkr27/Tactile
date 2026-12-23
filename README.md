@@ -6,7 +6,7 @@ This repository currently contains the documentation baseline. Application code 
 
 ## Current scope
 
-**V1 is public design only.** Start with the [delivery plan](docs/IMPLEMENTATION_PLAN.md) and [contributor instructions](AGENTS.md). The admin CMS, database and live integrations belong to V2. The original [design system](docs/design.md) remains in effect.
+**V1 is a design demo for ten public and nine admin templates.** Start with the [delivery plan](docs/IMPLEMENTATION_PLAN.md) and [contributor instructions](AGENTS.md). Admin screens are illustrative only. The company can choose a static public site after the demo. A working CMS, PostgreSQL and integrations are optional V2 decisions. The original [design system](docs/design.md) remains in effect.
 
 ## V2 planning documents
 

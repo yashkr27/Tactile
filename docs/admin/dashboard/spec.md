@@ -1,6 +1,6 @@
 # Admin dashboard
 
-**V2 only.** This CMS page is excluded from V1 design and implementation. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
+**V1 • Admin mockup only.** Show a labelled demo with fictional data and inert controls. All route, access and functional behaviour below is conditional on V2. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
 
 **Route** `/admin` · **Access** AdminShell · Administrator and Editor  
 **Requirements** A02 A03 · Q01, Q02 · [Master contracts](../../spec.md) · [Design](../../design.md) · [Requirements](../../Tactile_Website_Requirements.md)
@@ -26,7 +26,11 @@ Empty queue reads “No drafts awaiting review”. Show a retry for unavailable 
 
 Use three summary tiles above the queue on desktop. On phones stack counts and show changes as labelled rows.
 
-## Acceptance checklist
+## V1 visual review
+
+- [ ] Show the specified components and exceptional states as design frames at 360, 768 and 1440px. Confirm no real input, requests or saved changes.
+
+## Optional V2 functional checklist
 
 - [ ] Submit a draft and verify the count and queue update together.
 - [ ] Compare both roles. No staff management or publication controls appear for an editor.

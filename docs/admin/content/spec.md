@@ -1,6 +1,6 @@
 # Content list
 
-**V2 only.** This CMS page is excluded from V1 design and implementation. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
+**V1 • Admin mockup only.** Show a labelled demo with fictional data and inert controls. All route, access and functional behaviour below is conditional on V2. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
 
 **Route** `/admin/content` · **Access** AdminShell · Administrator and Editor  
 **Requirements** A03 A04 A05 A07 · Q01, Q02 · [Master contracts](../../spec.md) · [Design](../../design.md) · [Requirements](../../Tactile_Website_Requirements.md)
@@ -26,7 +26,11 @@ Show distinct empty list and no matches states. Flag references that prevent arc
 
 Use a labelled filter panel and table on desktop. On phones render title, status and actions in stacked rows.
 
-## Acceptance checklist
+## V1 visual review
+
+- [ ] Show the specified components and exceptional states as design frames at 360, 768 and 1440px. Confirm no real input, requests or saved changes.
+
+## Optional V2 functional checklist
 
 - [ ] Find a published product with a newer draft and verify both states are visible.
 - [ ] Attempt duplicate Home creation and editor archive via a direct request. Both fail.

@@ -1,12 +1,12 @@
 # Tactile monorepo architecture
 
-Version 1.1 · 23 December 2026 · Repository layout contract
+Version 1.2 · 23 December 2026 · Repository layout contract
 
 All public website, staff CMS and server work belongs in this repository. This contract fixes file locations and dependency boundaries. It leaves language, framework, package manager, CMS provider and deployment topology open. Three application directories describe responsibilities and can ship together.
 
 ## Release boundary
 
-V1 covers only public design deliverables. The application directories, dependencies, runtime and test locations below are reserved for V2. See [the delivery plan](docs/IMPLEMENTATION_PLAN.md). Any CMS-specific layout change requires a decision record before implementation.
+V1 covers public and administrative design mockups only. If a static site is selected after review, ship only approved public pages and assets. Omit admin mockups, private data, server modules and database infrastructure. The full application boundaries below apply only to an approved V2 CMS build. See [the delivery plan](docs/IMPLEMENTATION_PLAN.md). Any CMS-specific layout change requires a decision record before implementation.
 
 ## Root allowlist
 

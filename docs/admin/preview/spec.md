@@ -1,6 +1,6 @@
 # Private preview
 
-**V2 only.** This CMS page is excluded from V1 design and implementation. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
+**V1 • Admin mockup only.** Show a labelled demo with fictional data and inert controls. All route, access and functional behaviour below is conditional on V2. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
 
 **Route** `/admin/preview/{revision}` · **Access** PreviewShell · Administrator and Editor  
 **Requirements** A01 A04 A07 · Q01, Q02 · [Master contracts](../../spec.md) · [Design](../../design.md) · [Requirements](../../Tactile_Website_Requirements.md)
@@ -25,7 +25,11 @@ Require a valid session on every preview and asset request. Use private no-store
 
 Place the toolbar outside the preview frame. Wrap controls on phones. Give the frame an accessible name.
 
-## Acceptance checklist
+## V1 visual review
+
+- [ ] Show the specified components and exceptional states as design frames at 360, 768 and 1440px. Confirm no real input, requests or saved changes.
+
+## Optional V2 functional checklist
 
 - [ ] Preview unpublished copy and confirm public search and the sitemap remain unchanged.
 - [ ] Open the same URL signed out. No draft text or assets are returned.

@@ -1,10 +1,10 @@
 # Tactile website • Implementation specification
 
-Draft 0.2 · 23 December 2026 · Based on [requirements v0.4](Tactile_Website_Requirements.md)
+Draft 0.3 · 23 December 2026 · Based on [requirements v0.5](Tactile_Website_Requirements.md)
 
 ## Phase boundary
 
-V1 covers public page designs and illustrative UI states only. Use [the plan](IMPLEMENTATION_PLAN.md) for review. No software implementation or production service is authorised by this specification. All admin routes, content persistence, authentication, delivery, API behaviour and release checks are V2 work. See [CMS options](CMS.md) and [API contracts](API.md).
+V1 includes all 19 public and admin designs with sample data only. Use [the plan](IMPLEMENTATION_PLAN.md) for review. No software implementation or production service is authorised by this specification. Admin paths identify design frames. Functional admin routes, persistence, authentication, delivery, APIs and CMS release checks apply only if V2 is commissioned. A static site may ship separately with only public pages. See [CMS options](CMS.md) and [API contracts](API.md).
 
 ## Before writing code
 
