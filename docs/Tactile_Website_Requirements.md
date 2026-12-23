@@ -6,6 +6,10 @@ Draft 0.5 for review • 23 December 2026 • tactilesoftware.in
 
 Review ten public and nine admin templates against [design.md](design.md). Use [browser-local simulations](../AGENTS.md) for login, editing and publication. Real services and production infrastructure remain out of scope.
 
+### Public design revision • 24 December 2026
+
+Use the 15 profile-listed names and client marks under Our clients. Keep vendor logos with their products. No endorsements, inferred purchases or partnership badges. Use the office addresses from the website and general contacts from the profile. Replace public simulations with a visitor-controlled email draft and copy fallback. Keep the staff workspace isolated from enquiry data. Verify mark usage, privacy wording and staff removal or protection before launch.
+
 ## Static delivery option
 
 The demo can lead to a static public site with file-based updates and direct contact links. It requires no staff portal, application database or database administrator. Exclude all demo screens and simulated actions from production. Functional CMS requirements below apply only if selected.
@@ -45,7 +49,7 @@ Give buyers two clear starting points. Products answers “Do you supply this so
 
 | ID | Page or component | Acceptance test |
 | --- | --- | --- |
-| N01 | Shared navigation | From every public page, reach Products, Services, Industries, About and Contact. The logo returns home. A keyboard user can open and close the mobile menu. |
+| N01 | Shared navigation | From every public page, reach Products, Services, Industries, Clients, About and Contact. The logo returns home. A keyboard user can open and close the mobile menu. |
 | N02 | Home • / | The opening section identifies Tactile, its offer and audience. “Explore products” opens the catalogue and “Request a quote” opens the enquiry form. |
 | N03 | Products • /products | Search by name or filter by category. Each result gives a short use case and links to a specific product or brand. |
 | N04 | Product detail • /products/{slug} | Show the name, category, intended use and related services. “Request a quote” carries the selected item into the form. |

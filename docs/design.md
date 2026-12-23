@@ -8,7 +8,7 @@ This file governs visual decisions for every page in [the component index](spec.
 
 ![Tactile logo on a transparent background](assets/logo1-removebg.webp)
 
-- Use the original transparent WebP at its intrinsic 283 × 92 ratio. The black subtitle disappears on dark backgrounds. Always place the whole image on white with at least 12px of clear space on each side. On a dark footer use a white inset or plain text company name.
+- Use the original transparent WebP at its intrinsic 283 × 92 ratio. The black subtitle disappears on dark backgrounds. Always place the whole image on white with at least 12px of clear space on each side. On a dark footer use a white inset.
 - Render at 200px wide in the desktop masthead and 168px on compact screens, with automatic height. Use 168px as the proposed minimum. At narrower widths reflow surrounding controls. Do not enlarge beyond 283px, redraw the fingerprint, recolour, stretch or crop the subtitle.
 - Reserve intrinsic dimensions to prevent layout shift. Use “Tactile home” as the accessible name of a linked logo and “Tactile” for a standalone mark. On failure, show a text link.
 - Artwork reads “Software & Solution Pvt. Ltd.” The profile uses “Software & Solutions Pvt. Ltd.” Keep artwork intact and use the profile spelling in copy. Confirm the legal spelling and final artwork before launch. Request a vector master or higher-resolution original for high-density displays. Use a separate approved favicon when available.
@@ -80,6 +80,12 @@ Public content max width 1200px, centred. Collapse the navigation below 1024px o
 | Dialogs | Maximum 520px, 24px padding. State consequence, object and action. Cancel receives initial focus for destructive actions. Trap focus, support Escape, restore focus on close. |
 | Alerts | Announce success politely. Announce submission failures immediately. Keep actionable errors visible until resolved. Never rely on a disappearing toast for a receipt. |
 | Icons | Consistent outline set, 20px or 24px, 1.75px stroke. Hide decorative icons from assistive technology. Give icon-only actions explicit accessible names. |
+
+## Public surfaces • 24 December 2026
+
+For the public shell use Inter at 500 for body text and 600–700 for navigation, categories and controls. Set Manrope headings at 750–800. Use ink and indigo gradients with restrained line illustrations above cool grey catalogue surfaces. Show distinct selected states and a visible keyboard outline. Fit marks proportionally against white. Use a multi-column navy footer with the full logo on a white inset.
+
+The home fingerprint allows a soft left-to-right highlight between long pauses. The static graphic must be complete without animation. Disable the sweep for reduced motion.
 
 ## Motion, media and QA
 

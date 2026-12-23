@@ -32,6 +32,7 @@ export function Detail({ slug, service = false }: { slug: string; service?: bool
       <Intro
         label={kind + ' / ' + (service ? groups : categories)[item.group]}
         title={item.name}
+        product={service ? undefined : item}
         description={item.summary}
       />
       <Section>
@@ -40,7 +41,8 @@ export function Detail({ slug, service = false }: { slug: string; service?: bool
             <h2>{service ? 'How we help' : 'What you can do'}</h2>
             {item.details.split('|').map((x) => (
               <div className="rule" key={x}>
-                <Check size={18} />&ensp;{x}
+                <Check size={18} />
+                &ensp;{x}
               </div>
             ))}
           </div>

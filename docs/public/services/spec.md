@@ -13,8 +13,8 @@ Let a visitor start with a problem even if they have no preferred vendor.
 
 | Order | Component | Inputs, behaviour and output |
 | --- | --- | --- |
-| 1 | ServiceJumpLinks | Offer anchors for Software and research, Infrastructure and security, Support and continuity, and Digital development. Omit empty groups. |
-| 2 | ServiceGroup | Introduce each group with one practical question. Use stable fragment IDs and CMS ordering. |
+| 1 | ServiceJumpLinks | Offer prominent icon links for Software and research, Infrastructure and security, Support and continuity, and Digital development. Omit empty groups. |
+| 2 | ServiceGroup | Give each group a numbered heading on a tinted surface with white service cards. Use stable fragment IDs and CMS ordering. |
 | 3 | ServiceCard | Render the service name, customer need and scope summary. Link to /services/{slug}. Assign each service one primary group. |
 | 4 | AdviceLink | Offer “Help me choose” at the end, linking to /contact?type=general. |
 

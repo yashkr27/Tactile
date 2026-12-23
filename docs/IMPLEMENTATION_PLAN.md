@@ -6,15 +6,15 @@ V1 is a browser-only demonstration. See [AGENTS.md](../AGENTS.md) for mock roles
 
 ## V1 • Public design
 
-Use the existing design system without reopening the palette or typography. Keep reviewed decisions with the corresponding public spec. Any later design deliverables should be linked from that spec. No software stack is required to review these designs.
+Use the revised public typography and component rules in design.md. Keep reviewed decisions with the corresponding public spec. Any later design deliverables should be linked from that spec. No software stack is required to review these designs.
 
 | Order | Screens | Deliverable and review question |
 | --- | --- | --- |
-| 1 | Home | Masthead, navigation, hero, categories, services, sector links and footer. Can a buyer identify Tactile and find a product or quote path immediately? |
+| 1 | Home | Masthead, navigation, hero, categories, service process, client marks and footer. Can a buyer identify Tactile and find a product or quote path immediately? |
 | 2 | Products and product detail | Catalogue, filters, empty results, long names, detail and related items. Is the selected product obvious on the next screen? |
 | 3 | Services and service detail | Service groupings, task-led cards, scope and contextual enquiry action. Can a visitor proceed without knowing a brand? |
 | 4 | Industries and About | Sector anchors, company story, delivery process and optional reference sections. Review with and without cleared logos. |
-| 5 | Contact, Privacy and 404 | Quote, service and general variants, notice layout and recovery links. Illustrate invalid, sending, accepted and failed states with conspicuous sample labels. |
+| 5 | Contact, Privacy and 404 | Quote, service and general variants, notice layout and recovery links. Check local validation, draft handoff and copying without implying delivery. |
 
 ## V1 • Admin design demo
 
@@ -32,7 +32,7 @@ Include nine interactive admin screens. Show “Demo • Sample data”. Use loc
 - [ ] Review ten public templates and nine admin templates at 360, 768 and 1440px. Confirm the logo remains readable and responsive navigation fits.
 - [ ] Trace Home → Products → Product detail → Quote and Services → Service detail → Contact in the local click-through. Check the proposed Back behaviour and context labels.
 - [ ] Inspect keyboard focus styling, reading order, contrast, large-text reflow, empty lists, unavailable media and long copy. Record runtime accessibility tests for V2.
-- [ ] Use fictional data. Disable actual submissions, calls, email, tracking and external side effects. No live action may be presented as completed.
+- [ ] Use fictional data. Test direct phone and mail links without completing calls or sending mail. Disable server submissions and tracking. No live action may be presented as completed.
 - [ ] Record the reviewed design version, owner feedback and unresolved decisions. Review does not authorise a public launch.
 
 ## Decision after the demo

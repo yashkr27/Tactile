@@ -15,7 +15,7 @@ This monorepo is a client demonstration. V1 is an interactive frontend for ten p
 - `/admin` opens the mock login. Offer **Administrator** and **Editor** demo personas. Never ask for real credentials. Entering a persona opens `/admin/dashboard`. Signing out clears the simulated session and returns to `/admin`. Direct staff links without a demo session return to the demo login.
 - Editors create, edit, preview and submit drafts. Administrators also approve, publish, withdraw, restore and manage sample settings. Model role restrictions for presentation only. Anyone with the demo can select either persona. Store no confidential information.
 - Demonstrate the full path from a product edit to the public catalogue. A draft stays private to the mock editor until simulated publication. Publication updates list and detail views without a rebuild. Show **View website** in the admin shell and **Demo • Sample data** on every staff screen.
-- Display sample validation, pending, success and failure states. Label simulated receipts. Never deliver mail, collect contact data, upload files, invite staff or trigger tracking. Use fixture assets or temporary local previews.
+- Keep simulation controls in staff screens. Public visitors can use verified phone and email links, compose a draft in their own email app or copy its text. Never show a simulated receipt or send data to a server. Do not persist contact data, upload files, invite staff or trigger tracking. Use fixture assets or temporary local previews.
 
 ## Shared demo state
 

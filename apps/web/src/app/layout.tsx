@@ -4,6 +4,7 @@ import { MotionProvider } from '@tactile/ui';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
+import './public.css';
 
 export const metadata: Metadata = {
   title: {

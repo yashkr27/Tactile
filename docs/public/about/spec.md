@@ -13,10 +13,10 @@ Establish the company’s identity, history, audience and working approach.
 
 | Order | Component | Inputs, behaviour and output |
 | --- | --- | --- |
-| 1 | CompanyIntro | Present the full legal name, founding year 2017, India coverage and Eastern India presence from the company profile. |
+| 1 | CompanyIntro | Pair an illustrated Eastern India hero and enquiry link with the full legal name, founding year 2017, India coverage and Eastern India presence from the company profile. |
 | 2 | MissionValues | Show the approved vision, mission and four practical values from the content library. |
 | 3 | DeliverySteps | Explain selection, procurement, integration and ongoing support as an ordered sequence. |
-| 4 | CredentialPanel | Include only approved partner and client references. Link to /industries and /contact independently of reference availability. |
+| 4 | CredentialPanel | Link to the homepage client gallery. Link to /industries and /contact independently of reference availability. |
 
 ## Exceptional states
 

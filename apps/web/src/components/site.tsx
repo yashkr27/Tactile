@@ -2,19 +2,28 @@
 import { useSyncExternalStore, type ReactNode } from 'react';
 import Link from 'next/link';
 import {
-  Cloud,
-  PenTool,
-  ChartNoAxesCombined,
-  ShieldCheck,
-  Monitor,
-  Video,
-  ArrowUpRight,
   ArrowRight,
+  ArrowUpRight,
+  Cloud,
+  ShieldCheck,
   Layers,
-  Headphones,
+  ChartNoAxesCombined,
+  PenTool,
+  Headset,
+  Network,
+  Database,
+  Wrench,
+  Workflow,
+  Video,
   CodeXml,
+  PanelsTopLeft,
+  Server,
+  BrainCircuit,
+  Glasses,
+  type LucideIcon,
 } from 'lucide-react';
-import { serverState, browserState, subscribe, type Item } from '@tactile/client';
+import { Brand } from './brand';
+import { categories, serverState, browserState, subscribe, type Item } from '@tactile/client';
 export const useSite = () => useSyncExternalStore(subscribe, browserState, serverState).snapshot;
 export function Section({ children, tone = '' }: { children: ReactNode; tone?: string }) {
   return (
@@ -23,59 +32,76 @@ export function Section({ children, tone = '' }: { children: ReactNode; tone?: s
     </section>
   );
 }
+
 export function Intro({
   label,
   title,
   description,
+  product,
 }: {
   label: string;
   title: string;
   description: string;
+  product?: Item;
 }) {
   return (
-    <Section tone="tint">
-      <div className="ey">{label}</div>
-      <h1>{title}</h1>
-      <div className="lead">{description}</div>
+    <Section tone="intro">
+      <div>
+        <div className="ey">{label}</div>
+        <h1>{title}</h1>
+        <div className="lead">{description}</div>
+      </div>
+      {product ? (
+        <div className="detail-brand">
+          <Brand item={product} />
+        </div>
+      ) : (
+        <div className="systems" aria-hidden="true" />
+      )}
     </Section>
   );
 }
-export function Tile({
-  title,
-  description,
-  to,
-  icon,
-}: {
-  title: string;
-  description: string;
-  to: string;
-  icon: number;
-}) {
-  const Icon =
-    [Cloud, PenTool, ChartNoAxesCombined, ShieldCheck, Monitor, Video, Layers, Headphones, CodeXml][
-      icon
-    ] ?? Layers;
-  return (
-    <Link href={to} className="card">
-      <div className="bar">
-        <span className="ic">
-          <Icon />
-        </span>
-        <ArrowUpRight size={20} />
-      </div>
-      <h3>{title}</h3>
-      <p>{description}</p>
-    </Link>
-  );
-}
+
+const serviceIcons: Record<string, LucideIcon> = {
+  'software-licensing': Layers,
+  'cloud-infrastructure': Cloud,
+  cybersecurity: ShieldCheck,
+  'scientific-computing': ChartNoAxesCombined,
+  'design-and-visualisation': PenTool,
+  'technical-support': Headset,
+  'network-and-storage': Network,
+  'data-migration': Database,
+  'it-maintenance': Wrench,
+  'high-availability': Workflow,
+  'video-conferencing': Video,
+  'software-and-mobile-apps': CodeXml,
+  'web-design-and-e-commerce': PanelsTopLeft,
+  'domains-and-hosting': Server,
+  'ai-and-machine-learning': BrainCircuit,
+  'augmented-and-virtual-reality': Glasses,
+};
+
 export function Listing({ item, service = false }: { item: Item; service?: boolean }) {
+  const Icon = serviceIcons[item.slug] ?? Layers;
   return (
-    <Tile
-      title={item.name}
-      description={item.summary}
-      to={'/' + (service ? 'services' : 'products') + '/' + item.slug}
-      icon={service ? ([6, 0, 7, 8][item.group] ?? 6) : item.group}
-    />
+    <Link
+      className={'card listing ' + (service ? 'service' : 'product')}
+      href={(service ? '/services/' : '/products/') + item.slug}
+    >
+      <div className="bar">
+        {service ? (
+          <span className="ic">
+            <Icon />
+          </span>
+        ) : (
+          <Brand item={item} />
+        )}
+        <ArrowUpRight size={19} />
+      </div>
+      {!service && <small>{categories[item.group]}</small>}
+      <h3>{item.name}</h3>
+      <p>{item.summary}</p>
+    </Link>
   );
 }
 export function Quote({ slug }: { slug?: string }) {
