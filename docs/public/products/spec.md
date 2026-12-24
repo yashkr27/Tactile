@@ -14,9 +14,9 @@ Find a tool by brand, use case or category without needing the exact product spe
 | Order | Component | Inputs, behaviour and output |
 | --- | --- | --- |
 | 1 | ProductSearch | Label “Search products”. Match trimmed case-insensitive substrings across name, aliases, brand and use case. Submit on Enter or Search. |
-| 2 | CategoryFilter | Single selection plus All categories. Store only the valid category slug in the URL. Combine with search using AND. |
+| 2 | CategoryFilter | Icon buttons with totals and solid selection plus All categories. Store only the valid category slug in the URL. Combine with search using AND. |
 | 3 | ResultSummary | Announce count after each change. Clear all resets the search, category and page. |
-| 4 | ProductCard | Show name, category, brand and one use case. Use one title link per card to /products/{slug}. Sort alphabetically, then by stable ID. |
+| 4 | ProductCard | Show a real brand logo, name, category and one use case on white against a tinted catalogue. Use one title link per card to /products/{slug}. Sort alphabetically, then by stable ID. |
 | 5 | Pagination | Show 12 items per page. Reset to page one on query or filter changes. Restore search, page, scroll and focus on Back via tab history state. |
 
 ## Exceptional states
@@ -25,7 +25,7 @@ Unknown categories reset to All. Zero results offer Clear all and “Ask about a
 
 ## Responsive behaviour
 
-Search above results. Use a left filter column on wide screens and a labelled select above cards on phones. Use one, two or three result columns.
+Search above results. Use a left filter column on wide screens and a labelled category select above cards on phones. Use one, two or three result columns.
 
 ## Acceptance checklist
 

@@ -13,8 +13,8 @@ Explain the actual handling of website enquiries before visitors send informatio
 
 | Order | Component | Inputs, behaviour and output |
 | --- | --- | --- |
-| 1 | NoticeHeading | Display the approved title and effective date from the published revision. |
-| 2 | NoticeBody | Include purpose, fields collected, recipients, retention, measurement, user choices and contact channel. Use approved wording only. |
+| 1 | NoticeHeading | Use a plain Privacy notice heading. |
+| 2 | NoticeBody | Describe local draft handling, visitor-controlled sending, clipboard use, storage and contact details. Verify final wording before launch. |
 | 3 | PrivacyContact | Link to the designated privacy contact and provide a way back to Contact. |
 
 ## Exceptional states

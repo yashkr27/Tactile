@@ -136,7 +136,7 @@ The copy below describes typical requirements. The client names come from P3. Th
 
 Tell us which tools you use today, how many people need access and what you want to change. We’ll help you compare options and plan the next steps.
 
-### Office directory (Contact only)
+### Office directory (Contact and footer)
 
 | Office | Address | Website-listed contact |
 | --- | --- | --- |
@@ -146,7 +146,7 @@ Tell us which tools you use today, how many people need access and what you want
 ## 7. Editorial notes and sources
 
 - Use **founded in 2017** for company history. The website’s industry-experience wording does not establish an earlier founding date.
-- Use the profile phone numbers for general enquiries. Keep office-specific contacts with their office listings.
+- Use the profile phone numbers for general enquiries. Use just the two addresses in the shared office directory.
 - Treat IoT as a mission priority. Confirm delivery scope before offering it as a standalone service.
 - Omit customer totals, market rankings, guaranteed uptime and fixed support hours unless current evidence or contract terms support them.
 - Check logo permissions and obtain project details before turning a client reference into a testimonial or case study.
@@ -161,3 +161,43 @@ Tell us which tools you use today, how many people need access and what you want
 | Products | [Product catalogue](https://www.tactilesoftware.in/products/) | Additional brands and software categories |
 | Services | [Services](https://tactilesoftware.in/services/) | Development, hosting and emerging technology |
 | Contact | [Office directory](https://www.tactilesoftware.in/contact-us/) | Addresses and office contacts |
+
+## Logo sources
+
+These local files identify products and clients. The Tactile profile is the source for the client list. Check usage rights before public release. No endorsement or vendor credentials are implied.
+
+| File | Source |
+| --- | --- |
+| adobe-creative-cloud.svg | [Source](https://github.com/simple-icons/simple-icons/blob/11.15.0/icons/adobecreativecloud.svg) |
+| autodesk.svg | [Source](https://github.com/simple-icons/simple-icons/blob/11.15.0/icons/autodesk.svg) |
+| fortinet.svg | [Source](https://github.com/simple-icons/simple-icons/blob/11.15.0/icons/fortinet.svg) |
+| wolfram.svg | [Source](https://github.com/simple-icons/simple-icons/blob/11.15.0/icons/wolfram.svg) |
+| dell-technologies.svg | [Source](https://github.com/simple-icons/simple-icons/blob/11.15.0/icons/dell.svg) |
+| coreldraw.svg | [Source](https://github.com/simple-icons/simple-icons/blob/11.15.0/icons/coreldraw.svg) |
+| esri-arcgis.svg | [Source](https://github.com/simple-icons/simple-icons/blob/11.15.0/icons/esri.svg) |
+| cisco.svg | [Source](https://github.com/simple-icons/simple-icons/blob/11.15.0/icons/cisco.svg) |
+| hp.svg | [Source](https://github.com/simple-icons/simple-icons/blob/11.15.0/icons/hp.svg) |
+| logitech.svg | [Source](https://github.com/simple-icons/simple-icons/blob/11.15.0/icons/logitech.svg) |
+| acer.svg | [Source](https://github.com/simple-icons/simple-icons/blob/11.15.0/icons/acer.svg) |
+| aws.svg | [Source](https://github.com/gilbarbara/logos/blob/main/logos/aws.svg) |
+| microsoft-azure.svg | [Source](https://github.com/gilbarbara/logos/blob/main/logos/microsoft-azure.svg) |
+| red-hat.svg | [Source](https://github.com/gilbarbara/logos/blob/main/logos/redhat.svg) |
+| zoom.svg | [Source](https://github.com/gilbarbara/logos/blob/main/logos/zoom.svg) |
+| quick-heal.svg | [Source](https://www.quickheal.co.in/static/version1797272393/frontend/quickheal/in/en_US/images/logo.svg) |
+| avaya.svg | [Source](https://www.avaya.com/content/dam/aem-avaya-portal/decorative/AVAYA-LogoRed.svg) |
+| statistica.jpg | [Source](https://commons.wikimedia.org/wiki/File:Logo_StatSoft_STATISTICA.jpeg) |
+| kiit.svg | [Source](https://upload.wikimedia.org/wikipedia/en/e/ef/KIIT_logo.svg) |
+| iim-calcutta.png | [Source](https://www.iimcal.ac.in/sites/default/files/logo.png) |
+| iim-sambalpur.svg | [Source](https://upload.wikimedia.org/wikipedia/en/6/6a/Indian_Institute_of_Management_Sambalpur_Logo.svg) |
+| iit-bhilai.svg | [Source](https://upload.wikimedia.org/wikipedia/en/2/27/IIT_Bhilai_Logo.svg) |
+| iit-patna.png | [Source](https://upload.wikimedia.org/wikipedia/commons/f/fc/IITP-Full.png) |
+| vssut.svg | [Source](https://upload.wikimedia.org/wikipedia/en/7/73/Logo_vssut.svg) |
+| bit-mesra.png | [Source](https://upload.wikimedia.org/wikipedia/en/d/d2/Birla_Institute_of_Technology_Mesra.png) |
+| nit-rourkela.png | [Source](https://www.nitrkl.ac.in/assets/images/logo.png) |
+| mnnit.png | [Source](https://upload.wikimedia.org/wikipedia/en/c/c2/Motilal_Nehru_National_Institute_of_Technology_Allahabad_logo.png) |
+| csir.png | [Source](https://www.csir.res.in/sites/default/files/inline-images/csir-logo_0.png) |
+| opgc.jpg | [Source](https://resize.indiatvnews.com/en/resize/oldbucket/1200_-/businessindia/OPGC-s-ITPS-ach13633.jpg) |
+| optcl.png | [Source](https://www.optcl.co.in/images/optcl-logo.png) |
+| rashmi.png | [Source](https://rashmigroup.com/wp-content/themes/rashmi/images/logo.png) |
+| esspl.png | [Source](https://esspl.com/wp-content/uploads/2021/12/Final-Logo-dark.png) |
+| firstcry.svg | [Source](https://upload.wikimedia.org/wikipedia/en/2/29/FirstCry_logo.svg) |

@@ -4,7 +4,7 @@ Draft 0.3 · 23 December 2026 · Based on [requirements v0.5](Tactile_Website_Re
 
 ## Phase boundary
 
-V1 includes all 19 interactive demo templates. Follow the [local simulation contract](../AGENTS.md) and [delivery plan](IMPLEMENTATION_PLAN.md). All real authentication, persistent server operations, delivery and production checks below belong to optional V2. Public and staff views share a browser-local store.
+V1 includes all 19 interactive demo templates. Follow the [local simulation contract](../AGENTS.md) and [delivery plan](IMPLEMENTATION_PLAN.md). Visitors can open their mail app, copy an enquiry or call via the device. All real authentication, persistent server operations, delivery and production checks below belong to optional V2. Public and staff views share a browser-local store.
 
 ## Before writing code
 
@@ -22,14 +22,14 @@ The order in the last column is the default reading order inside the shared shel
 
 | Page | Route | Local components |
 | --- | --- | --- |
-| [Home](public/home/spec.md) | `/` | Hero, CategoryGrid, ServiceHighlights, SectorLinks |
+| [Home](public/home/spec.md) | `/` | Hero, CategoryGrid, ServiceProcess, ClientGrid, AdviceLink |
 | [Product catalogue](public/products/spec.md) | `/products` | ProductSearch, CategoryFilter, ResultSummary, ProductCard, Pagination |
 | [Product detail](public/product-detail/spec.md) | `/products/{slug}` | ProductHeader, UseCaseList, ResourceLinks, RelatedServices |
 | [Services](public/services/spec.md) | `/services` | ServiceJumpLinks, ServiceGroup, ServiceCard, AdviceLink |
 | [Service detail](public/service-detail/spec.md) | `/services/{slug}` | ServiceIntro, ScopeList, PreparationList, RelatedProducts |
 | [Industries](public/industries/spec.md) | `/industries` | SectorNav, SectorSection, ReferenceList, SectorEnquiry |
 | [About Tactile](public/about/spec.md) | `/about` | CompanyIntro, MissionValues, DeliverySteps, CredentialPanel |
-| [Contact and quotes](public/contact/spec.md) | `/contact` | ContactBlock, EnquiryType, EnquiryFields, PrivacyLink, SubmitRequest, Receipt |
+| [Contact and quotes](public/contact/spec.md) | `/contact` | ContactBlock, EnquiryType, EnquiryFields, PrivacyLink, EmailDraft, CopyFallback |
 | [Privacy notice](public/privacy/spec.md) | `/privacy` | NoticeHeading, NoticeBody, PrivacyContact |
 | [Page not found](public/not-found/spec.md) | `unmatched public URL` | MissingPage, RecoveryLinks |
 | [Staff sign-in](admin/sign-in/spec.md) | `/admin` | IdentityStep, FactorStep, SessionRedirect |
@@ -47,8 +47,8 @@ The order in the last column is the default reading order inside the shared shel
 | Component | Responsibility |
 | --- | --- |
 | PublicShell | SkipLink, SiteHeader, Main, SiteFooter. Include Breadcrumbs on nested detail routes. Use one main landmark and H1. |
-| SiteHeader | Wordmark links home. Products, Services, Industries, About and Contact use canonical paths. Request a quote targets /contact?type=quote. MobileMenu manages focus, Escape, close and route changes. |
-| SiteFooter | Global contact settings, navigation and Privacy. Defaults are info@tactilesoftware.in, +91 9793203322 and +91 9830131018. Derive tel links from the displayed numbers. |
+| SiteHeader | Wordmark links home. Products, Services, Industries, Clients (/#clients), About and Contact use canonical paths. Request a quote targets /contact?type=quote. MobileMenu manages focus, Escape, close and route changes. |
+| SiteFooter | Original logo on white, company overview, grouped links, office addresses, fixed profile contacts and Privacy. Defaults are info@tactilesoftware.in, +91 9793203322 and +91 9830131018. Derive tel links from the displayed numbers. |
 | Breadcrumbs | Linked parents and current page label. Keep Back behaviour independent from breadcrumb navigation. |
 | AuthShell | Compact brand, secure login and recovery help. Never render private navigation before session checks. |
 | AdminShell | StaffSidebar, mobile navigation, page heading, account role and SignOut. Both roles see Dashboard, Content and Media. Administrator also sees Staff and Settings. |
