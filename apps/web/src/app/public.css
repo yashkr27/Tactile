@@ -74,39 +74,17 @@
   pointer-events: none;
 }
 
-/* Each path is 100 units long. Line up the front of the four dashes,
-   then move one full pattern per cycle so the light wraps seamlessly. */
-.ridge-light use {
-  stroke-dasharray: var(--length) calc(100px - var(--length));
+/* One short halo travels the full length of each normalised ridge. */
+.ridge-light {
+  stroke-dasharray: 5 95;
   animation: tactile-trace 5.6s linear -0.36s infinite;
-}
-.ridge-light .wake {
-  --length: 16px;
-  stroke: #2864f3;
-  stroke-width: 3.6;
-}
-.ridge-light .aura {
-  --length: 9px;
-  stroke: #1e80ff;
-  stroke-width: 5.8;
-  opacity: 0.78;
-}
-.ridge-light .beam {
-  --length: 8px;
-  stroke: #1acfff;
-  stroke-width: 4;
-}
-.ridge-light .tip {
-  --length: 3px;
-  stroke: #efffff;
-  stroke-width: 2.6;
 }
 @keyframes tactile-trace {
   from {
-    stroke-dashoffset: var(--length);
+    stroke-dashoffset: 5px;
   }
   to {
-    stroke-dashoffset: calc(var(--length) - 100px);
+    stroke-dashoffset: -95px;
   }
 }
 

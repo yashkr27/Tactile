@@ -85,7 +85,7 @@ Public content max width 1200px, centred. Collapse the navigation below 1024px o
 
 For the public shell use Inter at 500 for body text and 600–700 for navigation, categories and controls. Set Manrope headings at 750–800. Use ink and indigo gradients with restrained line illustrations above cool grey catalogue surfaces. Show distinct selected states and a visible keyboard outline. Fit marks proportionally against white. Use a multi-column navy footer with the full logo on a white inset.
 
-The three public hero illustrations start on render and loop continuously without buttons, user input or a JavaScript playback gate. The fingerprint carries a synchronised light along every ridge, leaving the original lines visible. The server carries bright currents from the outer connections to the hub and back. Light the chip and endpoints in time with the current. On About, birds and the boat move independently while the bridge stays still. Keep the artwork decorative and separate from page loading.
+The three public hero illustrations start on render and loop continuously without buttons, user input or a JavaScript playback gate. A soft glow follows every fingerprint ridge in sync. Use the original stroke colour for each glow, including the red accent. Keep the badges, dots and underlying lines unchanged. The server carries bright currents from the outer connections to the hub and back. Light the chip and endpoints in time with the current. On About, birds and the boat move independently while the bridge stays still. Keep the artwork decorative and separate from page loading.
 
 ## Motion, media and QA
 
