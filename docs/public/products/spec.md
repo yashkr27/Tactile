@@ -1,6 +1,6 @@
 # Product catalogue
 
-**V1 • Interactive demo.** Use shared sample content and [local simulations](../../../AGENTS.md). External services and server tests are deferred. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
+**Public refresh.** Show branded product cards, category counts and clear selected filters.
 
 **Route** `/products` · **Access** PublicShell · Published records only  
 **Requirements** N03 C01 C02 Q03 · Q01, Q02 · [Master contracts](../../spec.md) · [Design](../../design.md) · [Requirements](../../Tactile_Website_Requirements.md)

@@ -1,6 +1,6 @@
 # Home
 
-**V1 • Interactive demo.** Use shared sample content and [local simulations](../../../AGENTS.md). External services and server tests are deferred. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
+**Public refresh.** Show real catalogue marks for each group. Replace the service grid with three linked stages of work. Move sector links to Industries and the footer. Provide a Testimonials anchor on Home with a request for references until attributed quotes are approved.
 
 **Route** `/` · **Access** PublicShell · Published records only  
 **Requirements** N02 Q03 · Q01, Q02 · [Master contracts](../../spec.md) · [Design](../../design.md) · [Requirements](../../Tactile_Website_Requirements.md)
@@ -15,8 +15,8 @@ Help a buyer choose a known product or get advice within the first screen.
 | --- | --- | --- |
 | 1 | Hero | Use the approved headline, introduction and optional illustration. “Explore products” opens /products. “Request a quote” opens /contact?type=quote. |
 | 2 | CategoryGrid | Show the six launch groups from the requirements in editorial order. Each non-empty group opens /products?category={slug}. |
-| 3 | ServiceHighlights | Render up to three selected services with problem-led summaries and detail links. Include “All services”. |
-| 4 | SectorLinks | Link each audience to its Industries anchor. End with “Discuss a requirement” linking to /contact?type=general. |
+| 3 | ServiceHighlights | Link the selection, rollout and support stages to published services. Include “All services”. |
+| 4 | Testimonials | Link to a reference request when no approved quotes are available. End with “Discuss a requirement” linking to /contact?type=general. |
 
 ## Exceptional states
 

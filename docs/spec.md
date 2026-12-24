@@ -29,7 +29,7 @@ The order in the last column is the default reading order inside the shared shel
 | [Service detail](public/service-detail/spec.md) | `/services/{slug}` | ServiceIntro, ScopeList, PreparationList, RelatedProducts |
 | [Industries](public/industries/spec.md) | `/industries` | SectorNav, SectorSection, ReferenceList, SectorEnquiry |
 | [About Tactile](public/about/spec.md) | `/about` | CompanyIntro, MissionValues, DeliverySteps, CredentialPanel |
-| [Contact and quotes](public/contact/spec.md) | `/contact` | ContactBlock, EnquiryType, EnquiryFields, PrivacyLink, SubmitRequest, Receipt |
+| [Contact and quotes](public/contact/spec.md) | `/contact` | ContactBlock, EnquiryType, EnquiryFields, PrivacyLink, EmailDraft, CopyEnquiry |
 | [Privacy notice](public/privacy/spec.md) | `/privacy` | NoticeHeading, NoticeBody, PrivacyContact |
 | [Page not found](public/not-found/spec.md) | `unmatched public URL` | MissingPage, RecoveryLinks |
 | [Staff sign-in](admin/sign-in/spec.md) | `/admin` | IdentityStep, FactorStep, SessionRedirect |
@@ -47,8 +47,8 @@ The order in the last column is the default reading order inside the shared shel
 | Component | Responsibility |
 | --- | --- |
 | PublicShell | SkipLink, SiteHeader, Main, SiteFooter. Include Breadcrumbs on nested detail routes. Use one main landmark and H1. |
-| SiteHeader | Wordmark links home. Products, Services, Industries, About and Contact use canonical paths. Request a quote targets /contact?type=quote. MobileMenu manages focus, Escape, close and route changes. |
-| SiteFooter | Global contact settings, navigation and Privacy. Defaults are info@tactilesoftware.in, +91 9793203322 and +91 9830131018. Derive tel links from the displayed numbers. |
+| SiteHeader | Wordmark links home. Products, Services, Industries, About, Testimonials (/#testimonials) and Contact use canonical paths. Request a quote targets /contact?type=quote. MobileMenu manages focus, Escape, close and route changes. |
+| SiteFooter | Linked original logo, product categories, services, company navigation, Privacy, both office addresses and global contacts. Defaults are info@tactilesoftware.in, +91 9793203322 and +91 9830131018. Derive tel links from the displayed numbers. |
 | Breadcrumbs | Linked parents and current page label. Keep Back behaviour independent from breadcrumb navigation. |
 | AuthShell | Compact brand, secure login and recovery help. Never render private navigation before session checks. |
 | AdminShell | StaffSidebar, mobile navigation, page heading, account role and SignOut. Both roles see Dashboard, Content and Media. Administrator also sees Staff and Settings. |

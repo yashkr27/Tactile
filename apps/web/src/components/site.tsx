@@ -1,19 +1,8 @@
 'use client';
 import { useSyncExternalStore, type ReactNode } from 'react';
+import { Brand } from './brand';
 import Link from 'next/link';
-import {
-  Cloud,
-  PenTool,
-  ChartNoAxesCombined,
-  ShieldCheck,
-  Monitor,
-  Video,
-  ArrowUpRight,
-  ArrowRight,
-  Layers,
-  Headphones,
-  CodeXml,
-} from 'lucide-react';
+import { ShieldCheck, ArrowUpRight, ArrowRight, Layers, Headphones, CodeXml } from 'lucide-react';
 import { serverState, browserState, subscribe, type Item } from '@tactile/client';
 export const useSite = () => useSyncExternalStore(subscribe, browserState, serverState).snapshot;
 export function Section({ children, tone = '' }: { children: ReactNode; tone?: string }) {
@@ -25,57 +14,48 @@ export function Section({ children, tone = '' }: { children: ReactNode; tone?: s
 }
 export function Intro({
   label,
+  product,
   title,
   description,
 }: {
   label: string;
+  product?: Item;
   title: string;
   description: string;
 }) {
   return (
-    <Section tone="tint">
+    <Section tone="page-intro">
+      {product && (
+        <div className="intro-logo">
+          <Brand item={product} />
+        </div>
+      )}
       <div className="ey">{label}</div>
       <h1>{title}</h1>
       <div className="lead">{description}</div>
     </Section>
   );
 }
-export function Tile({
-  title,
-  description,
-  to,
-  icon,
-}: {
-  title: string;
-  description: string;
-  to: string;
-  icon: number;
-}) {
-  const Icon =
-    [Cloud, PenTool, ChartNoAxesCombined, ShieldCheck, Monitor, Video, Layers, Headphones, CodeXml][
-      icon
-    ] ?? Layers;
+export function Listing({ item, service = false }: { item: Item; service?: boolean }) {
+  const Icon = [Layers, ShieldCheck, Headphones, CodeXml][item.group] ?? Layers;
   return (
-    <Link href={to} className="card">
+    <Link
+      className={'card listing ' + (service ? 'work' : 'product')}
+      href={'/' + (service ? 'services' : 'products') + '/' + item.slug}
+    >
       <div className="bar">
-        <span className="ic">
-          <Icon />
-        </span>
+        {service ? (
+          <span className="ic">
+            <Icon />
+          </span>
+        ) : (
+          <Brand item={item} />
+        )}
         <ArrowUpRight size={20} />
       </div>
-      <h3>{title}</h3>
-      <p>{description}</p>
+      <h3>{item.name}</h3>
+      <p>{item.summary}</p>
     </Link>
-  );
-}
-export function Listing({ item, service = false }: { item: Item; service?: boolean }) {
-  return (
-    <Tile
-      title={item.name}
-      description={item.summary}
-      to={'/' + (service ? 'services' : 'products') + '/' + item.slug}
-      icon={service ? ([6, 0, 7, 8][item.group] ?? 6) : item.group}
-    />
   );
 }
 export function Quote({ slug }: { slug?: string }) {

@@ -1,9 +1,19 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { categories, liveItems, slugify } from '@tactile/client';
+import { useSearchParams } from 'next/navigation';
+import { Suspense } from 'react';
 import Link from 'next/link';
 import { Section, Intro, Listing, useSite } from '../../components/site';
 export default function Products() {
+  return (
+    <Suspense fallback={<Section>Loading catalogue…</Section>}>
+      <Catalogue />
+    </Suspense>
+  );
+}
+function Catalogue() {
+  const query = useSearchParams().toString();
   const s = useSite(),
     [q, setQ] = useState(''),
     [group, setGroup] = useState(-1),
@@ -18,7 +28,7 @@ export default function Products() {
     restore();
     window.addEventListener('popstate', restore);
     return () => window.removeEventListener('popstate', restore);
-  }, []);
+  }, [query]);
   function update(g: number, p: number, v: string) {
     setGroup(g);
     setQ(v);
@@ -32,7 +42,8 @@ export default function Products() {
       location.pathname + (params.size ? '?' + params : ''),
     );
   }
-  const rows = liveItems(s, 'product')
+  const products = liveItems(s, 'product'),
+    rows = products
       .filter(
         (x) =>
           (group < 0 || x.group === group) &&
@@ -51,10 +62,23 @@ export default function Products() {
         title="Explore products"
         description="Find software, hardware and cloud services for your organisation."
       />
-      <Section>
+      <Section tone="catalogue">
         <div className="cat">
-          <div>
-            <h3>Categories</h3>
+          <div className="filters">
+            <h2>Categories</h2>
+            <select
+              className="box compact-filter"
+              aria-label="Product category"
+              value={group}
+              onChange={(e) => update(Number(e.target.value), 1, q)}
+            >
+              {['All categories', ...categories].map((label, i) => (
+                <option key={label} value={i - 1}>
+                  {label} (
+                  {i === 0 ? products.length : products.filter((p) => p.group === i - 1).length})
+                </option>
+              ))}
+            </select>
             {['All categories', ...categories].map((x, j) => (
               <button
                 key={x}
@@ -62,7 +86,10 @@ export default function Products() {
                 aria-pressed={group === j - 1}
                 onClick={() => update(j - 1, 1, q)}
               >
-                {x}
+                <span>{x}</span>
+                <small>
+                  {j === 0 ? products.length : products.filter((p) => p.group === j - 1).length}
+                </small>
               </button>
             ))}
           </div>
@@ -76,7 +103,9 @@ export default function Products() {
               onChange={(e) => update(group, 1, e.target.value)}
             />
             <div className="bar stack">
-              <b aria-live="polite">{rows.length} products</b>
+              <b aria-live="polite">
+                {rows.length} {rows.length === 1 ? 'product' : 'products'}
+              </b>
               <button className="selectbtn" onClick={() => update(-1, 1, '')}>
                 Clear filters
               </button>

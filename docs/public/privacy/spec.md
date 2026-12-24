@@ -1,6 +1,6 @@
 # Privacy notice
 
-**V1 • Interactive demo.** Use shared sample content and [local simulations](../../../AGENTS.md). External services and server tests are deferred. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
+**Public refresh.** Describe the email application and clipboard handoff. Avoid claims of successful delivery or invented retention periods.
 
 **Route** `/privacy` · **Access** PublicShell · Published records only  
 **Requirements** N09 E05 · Q01, Q02 · [Master contracts](../../spec.md) · [Design](../../design.md) · [Requirements](../../Tactile_Website_Requirements.md)

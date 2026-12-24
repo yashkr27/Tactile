@@ -4,21 +4,29 @@ export default function Privacy() {
   return (
     <Section>
       <div className="slim">
-        <div className="ey">Demo notice</div>
         <h1>Privacy notice</h1>
-        <p>This demonstration does not send enquiries. Please use sample details only.</p>
-        <h3>Contact details</h3>
         <p>
-          The form uses your sample name, email and message to demonstrate a quote request. These
-          fields are discarded when you leave the form.
+          The contact form prepares a draft on your device. It does not submit your details to a
+          server. Choose Open email app to review the draft, or Copy enquiry to place the text on
+          your clipboard.
         </p>
-        <h3>Browser storage</h3>
+        <h2>When you email us</h2>
         <p>
-          Sample catalogue edits remain in this browser. The staff persona lasts for the tab
-          session. Use Reset demo in the staff workspace to clear sample changes.
+          Sending the email shares your name, contact information and message with Tactile so our
+          team can respond. Include only the details needed for your enquiry. Please leave out
+          passwords and payment information.
         </p>
-        <h3>Questions</h3>
-        <p>info@tactilesoftware.in</p>
+        <h2>On your device</h2>
+        <p>
+          Your email app may save drafts and sent messages. If you use a shared device, clear copied
+          details from the clipboard and close your email account when finished. The site does not
+          save form entries in browser storage.
+        </p>
+        <h2>Questions about your information</h2>
+        <p>
+          Contact <a href="mailto:info@tactilesoftware.in">info@tactilesoftware.in</a> to ask about
+          information you have shared with us.
+        </p>
         <Link href="/contact">← Contact Tactile</Link>
       </div>
     </Section>

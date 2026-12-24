@@ -86,3 +86,7 @@ Public content max width 1200px, centred. Collapse the navigation below 1024px o
 Use 140ms colour transitions and 200ms drawers with ease-out. Honour reduced motion by dropping movement and smoothing. Avoid autoplay, carousels and scroll-dependent reveals. Reserve image dimensions, use responsive sources, load the primary visual eagerly and defer offscreen media. Never crop a vendor logo or use an unapproved badge.
 
 At 360, 768 and 1440px test long content, blank optional media, error messages, keyboard flow and 200% zoom. Use a 3px focus ring with 2px white separation and a white outer ring on dark surfaces. Keep focus visible above sticky controls. Test keyboard-only completion and screen-reader announcements against the page checklist.
+
+## Public refresh
+
+Keep the original logo on white in both masthead and footer. Use medium Inter for copy, semibold navigation and bold Manrope headings. Use ink banners, alternating pale panels and strong selected filters. Use local, contained product marks with visible names. The decorative fingerprint may carry one faint horizontal light sweep per cycle, stationary under reduced motion. Footer addresses follow the company directory. The public contact form opens an email draft or copies the message. No simulated submission states appear on public pages.

@@ -1,6 +1,6 @@
 # About Tactile
 
-**V1 • Interactive demo.** Use shared sample content and [local simulations](../../../AGENTS.md). External services and server tests are deferred. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
+**Public refresh.** Use a two-column illustrated company story, four delivery steps, values, mission and vision, and both office addresses.
 
 **Route** `/about` · **Access** PublicShell · Published records only  
 **Requirements** N07 C04 C05 · Q01, Q02 · [Master contracts](../../spec.md) · [Design](../../design.md) · [Requirements](../../Tactile_Website_Requirements.md)

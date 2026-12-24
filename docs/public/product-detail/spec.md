@@ -1,6 +1,6 @@
 # Product detail
 
-**V1 • Interactive demo.** Use shared sample content and [local simulations](../../../AGENTS.md). External services and server tests are deferred. [Delivery plan](../../IMPLEMENTATION_PLAN.md)
+**Public refresh.** Include the product mark in the hero and keep its name readable without the image.
 
 **Route** `/products/{slug}` · **Access** PublicShell · Published records only  
 **Requirements** N04 C02 C04 · Q01, Q02 · [Master contracts](../../spec.md) · [Design](../../design.md) · [Requirements](../../Tactile_Website_Requirements.md)
