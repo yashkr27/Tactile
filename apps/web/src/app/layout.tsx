@@ -1,4 +1,5 @@
 import '@fontsource-variable/inter';
+import './demo.css';
 import { MotionProvider } from '@tactile/ui';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';

@@ -1,58 +1,102 @@
-import { logoTokens } from '@tactile/tokens';
-import Image from 'next/image';
+'use client';
+import { useEffect, useState, type ReactNode } from 'react';
+import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import type { ReactNode } from 'react';
-
-export interface PublicSurfaceShellProps {
-  children: ReactNode;
-}
-
-/**
- * Phase 1 public surface shell scaffold.
- * Reserves the documented masthead height and logo clear space (docs/design.md)
- * and keeps staff routes strictly out of public navigation (AGENTS.md).
- */
-export function PublicSurfaceShell({ children }: PublicSurfaceShellProps) {
-  return (
-    <div className="flex min-h-screen flex-col bg-[var(--white)] text-[var(--ink)]">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[var(--radius-control)] focus:bg-[var(--white)] focus:px-4 focus:py-2 focus:text-[var(--ink)] focus:shadow-md"
+import Image from 'next/image';
+import { Menu, X } from 'lucide-react';
+import { Quote, useSite } from '../components/site';
+import { store } from '@tactile/client';
+export function PublicSurfaceShell({ children }: { children: ReactNode }) {
+  const path = usePathname(),
+    [open, setOpen] = useState(false),
+    { settings } = useSite();
+  useEffect(() => store().attachCrossTabSync(), []);
+  useEffect(() => {
+    setOpen(false);
+  }, [path]);
+  useEffect(() => {
+    if (!open) return;
+    const onEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        document.getElementById('toggle')?.focus();
+      }
+    };
+    window.addEventListener('keydown', onEscape);
+    return () => window.removeEventListener('keydown', onEscape);
+  }, [open]);
+  const links = ['Products', 'Services', 'Industries', 'About', 'Contact'].map((name) => {
+    const url = '/' + name.toLowerCase();
+    return (
+      <Link
+        key={name}
+        onClick={() => setOpen(false)}
+        className={path.startsWith(url) ? 'on' : ''}
+        aria-current={path === url ? 'page' : undefined}
+        href={url}
       >
-        Skip to main content
+        {name}
+      </Link>
+    );
+  });
+  return (
+    <>
+      <a className="sr-only focus:not-sr-only" href="#main">
+        Skip to content
       </a>
-
-      <header className="border-b border-[var(--line)] bg-[var(--white)]">
-        <div className="mx-auto flex min-h-[var(--masthead-height-compact)] max-w-[var(--container-public-max)] items-center justify-between px-4 md:px-8 lg:min-h-[var(--masthead-height-desktop)] lg:px-12">
-          <Link
-            href="/"
-            aria-label="Tactile home"
-            className="inline-flex items-center bg-[var(--white)] p-3"
-          >
-            <Image
-              src="/brand/logo1-removebg.webp"
-              alt="Tactile"
-              width={logoTokens.intrinsicWidth}
-              height={logoTokens.intrinsicHeight}
-              priority
-              className="h-auto w-[168px] lg:w-[200px]"
-            />
-          </Link>
+      <header>
+        <div className="wrap">
+          <div className="bar">
+            <Link href="/" onClick={() => setOpen(false)}>
+              <Image
+                className="logo"
+                src="/brand/logo1-removebg.webp"
+                alt="Tactile home"
+                width={283}
+                height={92}
+                unoptimized
+              />
+            </Link>
+            <nav className="row">{links}</nav>
+            <div className="desktop">
+              <Quote />
+            </div>
+            <button
+              className="mobile"
+              id="toggle"
+              aria-label="Menu"
+              aria-expanded={open}
+              onClick={() => setOpen(!open)}
+            >
+              {open ? <X /> : <Menu />}
+            </button>
+          </div>
+          {open && (
+            <nav className="menu open">
+              {links}
+              <Link className="btn" href="/contact?type=quote" onClick={() => setOpen(false)}>
+                Request a quote
+              </Link>
+            </nav>
+          )}
         </div>
       </header>
-
-      <main id="main-content" className="flex-1">
-        {children}
-      </main>
-
-      <footer className="bg-[var(--ink)] text-[var(--white)]">
-        <div className="mx-auto max-w-[var(--container-public-max)] px-4 py-10 md:px-8 lg:px-12">
-          <p className="text-[0.875rem] leading-5">
-            Tactile Software &amp; Solutions Pvt. Ltd. · info@tactilesoftware.in · +91 9793203322 ·
-            +91 9830131018
-          </p>
+      <main id="main">{children}</main>
+      <footer className="band">
+        <div className="wrap bar">
+          <div>
+            <b>{settings.companyName}</b>
+            <p>
+              {settings.email} · {settings.phones.join(' · ')}
+            </p>
+          </div>
+          <div className="row">
+            <Link href="/about">About</Link>
+            <Link href="/contact">Contact</Link>
+            <Link href="/privacy">Privacy</Link>
+          </div>
         </div>
       </footer>
-    </div>
+    </>
   );
 }
