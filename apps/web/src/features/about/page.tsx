@@ -1,7 +1,7 @@
 import { Section, Call } from '../../components/site';
 import { company, Offices } from '../../components/company';
 import Link from 'next/link';
-import Image from 'next/image';
+import { Bridge } from './components/bridge';
 import { ArrowRight } from 'lucide-react';
 
 const delivery = [
@@ -45,19 +45,7 @@ export default function About() {
               <Link href="/#clients">Our clients →</Link>
             </div>
           </div>
-          <picture>
-            {/* Embedded SVGs do not always inherit the page's motion preference. */}
-            <source media="(prefers-reduced-motion: reduce)" srcSet="/brand/kolkata.svg#still" />
-            <Image
-              priority
-              unoptimized
-              className="bridge"
-              src="/brand/kolkata.svg"
-              alt="An illustration of Howrah Bridge in Kolkata"
-              width={640}
-              height={430}
-            />
-          </picture>
+          <Bridge />
         </div>
       </Section>
       <Section tone="mission">

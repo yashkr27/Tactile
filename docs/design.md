@@ -85,7 +85,7 @@ Public content max width 1200px, centred. Collapse the navigation below 1024px o
 
 For the public shell use Inter at 500 for body text and 600–700 for navigation, categories and controls. Set Manrope headings at 750–800. Use ink and indigo gradients with restrained line illustrations above cool grey catalogue surfaces. Show distinct selected states and a visible keyboard outline. Fit marks proportionally against white. Use a multi-column navy footer with the full logo on a white inset.
 
-The home fingerprint allows a soft left-to-right highlight between long pauses. The static graphic must be complete without animation. The About illustration allows quiet, independent motion for the birds and boat. Disable both hero animations for reduced motion.
+The fingerprint fills gently from top to bottom and back. A thin pulse travels along a server connection before the receiving node brightens and fades. On About, birds and the boat move independently while the bridge stays still. Preserve the full illustrations at rest. Start still with reduced motion and offer an accessible Play or Pause button beside each graphic. Keep animations independent of page loading and of other controls.
 
 ## Motion, media and QA
 
