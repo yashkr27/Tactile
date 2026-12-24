@@ -45,15 +45,19 @@ export default function About() {
               <Link href="/#clients">Our clients →</Link>
             </div>
           </div>
-          <Image
-            priority
-            unoptimized
-            className="bridge"
-            src="/brand/kolkata.svg"
-            alt="An illustration of Howrah Bridge in Kolkata"
-            width={640}
-            height={430}
-          />
+          <picture>
+            {/* Embedded SVGs do not always inherit the page's motion preference. */}
+            <source media="(prefers-reduced-motion: reduce)" srcSet="/brand/kolkata.svg#still" />
+            <Image
+              priority
+              unoptimized
+              className="bridge"
+              src="/brand/kolkata.svg"
+              alt="An illustration of Howrah Bridge in Kolkata"
+              width={640}
+              height={430}
+            />
+          </picture>
         </div>
       </Section>
       <Section tone="mission">
