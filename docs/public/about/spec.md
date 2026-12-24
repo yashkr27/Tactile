@@ -20,7 +20,7 @@ Establish the company’s identity, history, audience and working approach.
 
 ## Hero illustration
 
-The boat moves slowly across the river with a slight rise and fall. The birds glide and flap at different times. Keep the bridge, skyline and text still. Use page-level SVG groups so playback follows the page controls. Preserve the original composition when reduced motion is enabled and allow the visitor to start playback explicitly.
+The boat moves slowly across the river with a slight rise and fall. The birds glide and flap at different times. Keep the bridge, skyline and text still. Start the SVG animations automatically and loop without playback controls.
 
 ## Exceptional states
 
@@ -32,7 +32,7 @@ Limit narrative to 68 characters per line on wide screens. Stack values and deli
 
 ## Acceptance checklist
 
-- [ ] Check for smooth movement and loop transitions on desktop and mobile. Confirm the illustration stays still with reduced motion.
+- [ ] Check for smooth movement and loop transitions on desktop and mobile. Check automatic playback with both motion preferences and after refresh.
 - [ ] Check the year and legal name against the profile, including search metadata.
 - [ ] Remove all clearances and verify the mission and contact path remain usable.
 - [ ] Verify focus order and visible labels at 360px, 768px and 1440px. Test the shared shell and error states before sign-off.

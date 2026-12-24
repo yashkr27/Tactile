@@ -67,141 +67,84 @@
   margin-inline: auto;
   position: relative;
 }
-/* Page-level playback also works when a browser freezes animated image files. */
 .motion-art {
-  position: relative;
-}
-.motion-art > svg {
   display: block;
-  width: 100%;
   height: auto;
   overflow: hidden;
-}
-.motion-toggle {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  color: #e3edff;
-}
-.motion-toggle:before {
-  content: '';
-  position: absolute;
-  inset: 7px;
-  background: #19294e80;
-  border: 1px solid #dbe7ff55;
-  border-radius: inherit;
-  z-index: -1;
-}
-.print .motion-toggle {
-  color: #384984;
-}
-.print .motion-toggle:before {
-  background: #ffffffcc;
-  border-color: #b9c4df;
-}
-@media (hover: hover) and (pointer: fine) {
-  .motion-art[data-playback='playing']:not(:hover) .motion-toggle:not(:focus-visible) {
-    opacity: 0.35;
-  }
-}
-.motion-art[data-playback='still'] *,
-.motion-art[data-playback='still']::after {
-  animation: none !important;
-}
-.motion-art[data-playback='paused'] *,
-.motion-art[data-playback='paused']::after {
-  animation-play-state: paused !important;
+  pointer-events: none;
 }
 
-/* A soft leading edge and a faint fill trace the ridges in both directions. */
-@supports (mask-image: url('/brand/fingerprint.svg')) or
-  (-webkit-mask-image: url('/brand/fingerprint.svg')) {
-  .print:not([data-playback='still'])::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    -webkit-mask: url('/brand/fingerprint.svg') center / contain no-repeat;
-    mask: url('/brand/fingerprint.svg') center / contain no-repeat;
-    background: linear-gradient(to bottom, #fff2 42%, #ffffff5c 49%, #ffffff00 55%) 0 90% / 100%
-      250% no-repeat;
-    animation: tactile-scan 9.5s linear infinite alternate;
-  }
+/* One short halo travels the full length of each normalised ridge. */
+.ridge-light {
+  stroke-dasharray: 5 95;
+  animation: tactile-trace 5.6s linear -0.36s infinite;
 }
-@keyframes tactile-scan {
+@keyframes tactile-trace {
   from {
-    background-position: 0 90%;
+    stroke-dashoffset: 5px;
   }
   to {
-    background-position: 0 10%;
+    stroke-dashoffset: -95px;
   }
 }
 
-/* Offset the three wires by a third of a cycle. The receiver lights at arrival. */
-.signal {
-  --start: -0.8s;
-  color: #fff2d8;
+/* One round trip. Centre every layer on the same point along each wire.
+   The chip peaks halfway through, then the terminals light on the return. */
+.wire-light use {
+  stroke-dasharray: calc(2 * var(--wire-radius)) 160;
+  animation: tactile-current var(--cycle) linear infinite;
 }
-.signal.incoming {
-  --start: 3.7s;
+.wire-light .aura {
+  --wire-radius: 21px;
+  stroke: #11bcff;
+  stroke-width: 8;
 }
-.signal.peripheral {
-  --start: 8.2s;
+.wire-light .beam {
+  --wire-radius: 16px;
+  stroke: #38e7ff;
+  stroke-width: 3.7;
 }
-.signal .current {
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-width: 2.2;
-  stroke-dasharray: 22 110;
-  opacity: 0;
-  animation: tactile-signal 13.5s linear var(--start) infinite;
+.wire-light .tip {
+  --wire-radius: 8px;
+  stroke: #fff;
+  stroke-width: 2.1;
 }
-.signal .light,
-.signal .halo {
-  opacity: 0;
-  fill: currentColor;
-  animation: tactile-receive 13.5s ease-in-out var(--start) infinite;
+.hub-charge {
+  animation: tactile-hub var(--cycle) ease-in-out infinite;
 }
-.signal.incoming .light {
-  stroke: currentColor;
+.terminal-charge {
+  animation: tactile-terminals var(--cycle) ease-in-out infinite;
 }
-.signal.peripheral .light {
-  color: #e9f5ff;
-}
-.signal .halo {
-  fill: #ffb48a;
-  fill-opacity: 0.36;
-}
-@keyframes tactile-signal {
-  0% {
-    stroke-dashoffset: 22;
-    opacity: 0;
-  }
-  4%,
-  16% {
-    opacity: 0.83;
-  }
-  21%,
-  100% {
-    stroke-dashoffset: -101;
-    opacity: 0;
-  }
-}
-@keyframes tactile-receive {
+@keyframes tactile-current {
   0%,
-  15%,
-  31%,
+  100% {
+    stroke-dashoffset: var(--wire-radius);
+  }
+  47%,
+  53% {
+    stroke-dashoffset: calc(var(--wire-radius) - 100px);
+  }
+}
+@keyframes tactile-hub {
+  0%,
+  35%,
+  65%,
   100% {
     opacity: 0;
   }
-  21% {
-    opacity: 0.67;
+  49%,
+  51% {
+    opacity: 1;
+  }
+}
+@keyframes tactile-terminals {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  15%,
+  85% {
+    opacity: 0;
   }
 }
 
@@ -305,9 +248,6 @@
   }
 }
 
-.public-site .art {
-  margin: 0 auto !important;
-}
 .public-site .card {
   box-shadow: var(--shadow);
   border-color: #dce2f0;
@@ -451,6 +391,7 @@
   font-size: 18px;
 }
 .systems {
+  --cycle: 3.2s;
   width: min(100%, 396px);
   justify-self: end;
 }
