@@ -22,6 +22,7 @@ import {
   Glasses,
   type LucideIcon,
 } from 'lucide-react';
+import { ServerIllustration } from './illustration';
 import { Brand } from './brand';
 import { categories, serverState, browserState, subscribe, type Item } from '@tactile/client';
 export const useSite = () => useSyncExternalStore(subscribe, browserState, serverState).snapshot;
@@ -56,7 +57,7 @@ export function Intro({
           <Brand item={product} />
         </div>
       ) : (
-        <div className="systems" aria-hidden="true" />
+        <ServerIllustration />
       )}
     </Section>
   );

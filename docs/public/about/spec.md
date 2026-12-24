@@ -20,7 +20,7 @@ Establish the company’s identity, history, audience and working approach.
 
 ## Hero illustration
 
-The boat moves slowly across the river with a slight rise and fall. The birds glide and flap at different times. Keep the bridge, skyline and text still. Preserve the original composition when reduced motion is enabled.
+The boat moves slowly across the river with a slight rise and fall. The birds glide and flap at different times. Keep the bridge, skyline and text still. Use page-level SVG groups so playback follows the page controls. Preserve the original composition when reduced motion is enabled and allow the visitor to start playback explicitly.
 
 ## Exceptional states
 

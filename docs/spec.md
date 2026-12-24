@@ -46,6 +46,7 @@ The order in the last column is the default reading order inside the shared shel
 
 | Component | Responsibility |
 | --- | --- |
+| Hero illustrations | Home uses the fingerprint and About uses the bridge. Products, Services, Industries and service details use the server with a faint travelling signal and a matching light at its destination. Follow the [motion rules](design.md) for playback and reduced motion on all screen sizes. |
 | PublicShell | SkipLink, SiteHeader, Main, SiteFooter. Include Breadcrumbs on nested detail routes. Use one main landmark and H1. |
 | SiteHeader | Wordmark links home. Products, Services, Industries, Clients (/#clients), About and Contact use canonical paths. Request a quote targets /contact?type=quote. MobileMenu manages focus, Escape, close and route changes. |
 | SiteFooter | Original logo on white, company overview, grouped links, office addresses, fixed profile contacts and Privacy. Defaults are info@tactilesoftware.in, +91 9793203322 and +91 9830131018. Derive tel links from the displayed numbers. |

@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, MessageSquareText, Network, Headset } from 'lucide-react';
 import { categories, liveItems, data, slugify } from '@tactile/client';
 import { Call, Section, useSite } from '../../components/site';
+import { Illustration } from '../../components/illustration';
 import { Brand } from '../../components/brand';
 
 const clients = [
@@ -65,7 +66,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="print">
+          <Illustration className="print">
             <Image
               priority
               className="art"
@@ -74,7 +75,7 @@ export default function Home() {
               alt=""
               src="/brand/fingerprint.svg"
             />
-          </div>
+          </Illustration>
         </div>
       </Section>
       <Section tone="showcase">
