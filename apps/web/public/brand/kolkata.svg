@@ -1,4 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" fill="none">
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" fill="none">
+  <style>
+    #still:target * { animation: none !important; }
+    @media (prefers-reduced-motion: no-preference) {
+      .flock { animation: cross-sky 68s linear -25s infinite; }
+      .lone { animation: climb 52s linear -7s infinite; }
+      .glide { animation: glide 9s ease-in-out infinite alternate; }
+      .wing { animation: flap var(--period) ease-in-out var(--offset) infinite; }
+      .ferry { animation: cross-river 46s linear -16s infinite; }
+      .hull { transform-origin: 260px 355px; animation: bob 5.2s ease-in-out infinite; }
+    }
+    /* The flock and the lone bird loop beyond the edges of the drawing. */
+    @keyframes cross-sky {
+      from { transform: translate(-275px, 0); }
+      to { transform: translate(473px, 0); }
+    }
+    @keyframes climb {
+      0% { transform: translate(122px, -4px); }
+      18% { transform: translate(-14px, -100px); }
+      34% { transform: translate(-134px, -134px); }
+      60% { transform: translate(-330px, -142px); }
+      100% { transform: translate(-630px, -113px); }
+    }
+    @keyframes glide {
+      from { transform: translateY(3px); }
+      to { transform: translateY(-11px); }
+    }
+    @keyframes flap {
+      0%, 38%, 100% { transform: rotate(0deg); }
+      10%, 29% { transform: rotate(var(--down)); }
+      19% { transform: rotate(var(--up)); }
+    }
+    .left { --down: -36deg; --up: 9deg; }
+    .right { --down: 36deg; --up: -9deg; }
+    /* Fade at the banks so the boat never reverses or jumps across the water. */
+    @keyframes cross-river {
+      0% { transform: translateX(-120px); opacity: 0; }
+      9%, 91% { opacity: 1; }
+      100% { transform: translateX(225px); opacity: 0; }
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(-0.7deg); }
+      50% { transform: translateY(1.8px) rotate(0.7deg); }
+    }
+  </style>
   <defs>
     <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffb396"/><stop offset="1" stop-color="#e95c54"/></linearGradient>
     <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b0c5ff"/><stop offset="1" stop-color="#708bd8" stop-opacity=".06"/></linearGradient>
@@ -18,7 +62,30 @@
   <circle cx="402" cy="219" r="145" fill="url(#sky)" opacity=".11"/>
   <circle cx="402" cy="193" r="84" fill="url(#sun)"/>
   <path d="M55 136h26m8 0h39m115-36h47m8 0h13m-37 8h36m152-8h64m4 0h24m-11 9h35M12 178h41m259-6h109m-46 6h68" stroke="#c0d0ff" stroke-linecap="round" opacity=".54"/>
-  <path d="M199 74q7-3 12 4 1-7 10-8m8 14q6-2 10 3 2-7 8-7m-22-25q7-1 12 4 2-6 10-7M542 161q9-2 13 5 2-8 11-8" stroke="#dbe3ff" stroke-width="2"/>
+  <g stroke="#dbe3ff" stroke-width="2" stroke-linecap="round">
+    <g class="flock">
+      <g class="glide">
+        <g transform="translate(211 78)" style="--period: 4s; --offset: -1.9s">
+          <path class="wing left" d="M-12-4Q-5-7 0 0"/>
+          <path class="wing right" d="M0 0Q1-7 10-8"/>
+        </g>
+        <g transform="translate(239 87)" style="--period: 3.6s; --offset: -0.7s">
+          <path class="wing left" d="M-10-3Q-4-5 0 0"/>
+          <path class="wing right" d="M0 0Q2-7 8-7"/>
+        </g>
+        <g transform="translate(237 59)" style="--period: 4.5s; --offset: -3.6s">
+          <path class="wing left" d="M-12-4Q-5-5 0 0"/>
+          <path class="wing right" d="M0 0Q2-6 10-7"/>
+        </g>
+      </g>
+    </g>
+    <g class="lone">
+      <g transform="translate(555 166)" style="--period: 4.8s; --offset: -2.4s">
+        <path class="wing left" d="M-13-5Q-4-7 0 0"/>
+        <path class="wing right" d="M0 0Q2-8 11-8"/>
+      </g>
+    </g>
+  </g>
   <path id="city" d="M20 320v-52h28v-8h17v42h13v-56h9v-11h15v11h12v35h22v-10h49v-22h17v-23h23v25h16v21h22v-33h19v-43h7v-8h11v8h7v56h12v-10h11v-35h4v-13h12v13h7v36h15v-18h21v58h15v-24h8v-38h22v16h17v-12h26v52h32v-29h12v-9h24v40h17v-83h6v-8h17v8h7v51h16v-22h12v-21h10v21h13v91z" fill="#5065a6"/>
   <use href="#city" fill="url(#windows)" opacity=".42" transform="translate(0 -3)"/>
   <path d="M18 320v-21h60v6h57v-22h36v21h32v-12h50v7h48v-12h70v9h22v-8h54v9h104v-8h52v31" fill="#1e305d"/>
@@ -26,6 +93,10 @@
   <path d="M18 324h604" stroke="#bfcfff" stroke-width="2"/>
   <path d="M26 327h584L465 387H169Z" fill="url(#river)" opacity=".54"/>
   <path d="M345 332h97m-65 9h66m-58 8h52m-40 9h22m-35 17h56m-50 9h27" stroke="#ffab96" stroke-linecap="round" stroke-width="2.5"/>
-  <path d="M212 350q41 9 95-3l-15 14h-65zM230 351l7-10h38l10 10z" stroke="#f0f4ff" stroke-width="1.7" fill="#263567"/>
-  <path d="M233 340h43m-18 0v-15m-14 16v10m13-10v10m13-10v10" stroke="#e4ebff" stroke-width="1.6"/>
+  <g class="ferry">
+    <g class="hull">
+      <path d="M212 350q41 9 95-3l-15 14h-65zM230 351l7-10h38l10 10z" stroke="#f0f4ff" stroke-width="1.7" fill="#263567"/>
+      <path d="M233 340h43m-18 0v-15m-14 16v10m13-10v10m13-10v10" stroke="#e4ebff" stroke-width="1.6"/>
+    </g>
+  </g>
 </svg>

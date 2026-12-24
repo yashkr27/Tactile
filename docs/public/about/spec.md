@@ -18,6 +18,10 @@ Establish the company’s identity, history, audience and working approach.
 | 3 | DeliverySteps | Explain selection, procurement, integration and ongoing support as an ordered sequence. |
 | 4 | CredentialPanel | Link to the homepage client gallery. Link to /industries and /contact independently of reference availability. |
 
+## Hero illustration
+
+The boat moves slowly across the river with a slight rise and fall. The birds glide and flap at different times. Keep the bridge, skyline and text still. Preserve the original composition when reduced motion is enabled.
+
 ## Exceptional states
 
 Hide an empty credential panel. Do not substitute fabricated statistics, testimonials or placeholder partner logos.
@@ -28,6 +32,7 @@ Limit narrative to 68 characters per line on wide screens. Stack values and deli
 
 ## Acceptance checklist
 
+- [ ] Check for smooth movement and loop transitions on desktop and mobile. Confirm the illustration stays still with reduced motion.
 - [ ] Check the year and legal name against the profile, including search metadata.
 - [ ] Remove all clearances and verify the mission and contact path remain usable.
 - [ ] Verify focus order and visible labels at 360px, 768px and 1440px. Test the shared shell and error states before sign-off.
